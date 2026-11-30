@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untuk Pizzakeju — Selamat Ulang Tahun</title>
+<meta name="description" content="Ucapan ulang tahun kecil-kecilan untuk Pizzakeju: satu pukulan golf, satu botol harapan, dan banyak kucing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600&family=Figtree:wght@500;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main id="app">
+  <h1 class="visually-hidden">Ulang tahun Pizzakeju</h1>
+
+  <!-- ============ 1. PASSWORD ============ -->
+  <section class="chapter chapter--password" id="password" data-chapter="1">
+    <div class="gate-card" id="gate-card">
+      <h2 tabindex="-1">Where are you rn?</h2>
+      <form id="password-form" novalidate>
+        <label for="password-input">Jawabanmu</label>
+        <input id="password-input" type="text" name="password" autocomplete="off" spellcheck="false">
+        <button type="submit" class="btn btn--full">Masuk</button>
+      </form>
+      <p id="password-status" class="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ============ 2. SWING ============ -->
+  <section class="chapter chapter--swing" id="swing" data-chapter="2" hidden>
+    <div class="golf" id="golf">
+      <div class="golf__inner">
+
+        <h2 class="visually-hidden" tabindex="-1">Pukulan golf</h2>
+
+        <div class="stage is-idle" id="stage" role="button" tabindex="0" aria-label="Ayunkan bola golf">
+          <svg id="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet" role="img"
+               aria-label="Animasi golfer mengayun tongkat. Bola terbang dan masuk ke lubang.">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0"    stop-color="#10294a"/>
+                <stop offset=".42"  stop-color="#3a6f86"/>
+                <stop offset=".72"  stop-color="#e9a979"/>
+                <stop offset="1"    stop-color="#f7d6a1"/>
+              </linearGradient>
+              <radialGradient id="sunGlow">
+                <stop offset="0"  stop-color="#fff3d1" stop-opacity=".95"/>
+                <stop offset=".35" stop-color="#ffd9a0" stop-opacity=".4"/>
+                <stop offset="1"  stop-color="#ffd9a0" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="ballGrad" cx=".35" cy=".3" r=".8">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="1" stop-color="#cfd6e0"/>
+              </radialGradient>
+              <pattern id="stripes" width="200" height="100" patternUnits="userSpaceOnUse">
+                <rect width="100" height="100" fill="rgba(255,255,255,.075)"/>
+              </pattern>
+              <clipPath id="greenClip"><rect x="930" y="0" width="300" height="600"/></clipPath>
+
+              <!-- Tanah dengan lubang (potongan penampang) di x 1065–1099 -->
+              <path id="gnd" d="M0 470H1065V516H1099V470H1200V600H0Z"/>
+            </defs>
+
+            <!-- Langit + matahari -->
+            <rect width="1200" height="600" fill="url(#sky)"/>
+            <circle cx="860" cy="372" r="270" fill="url(#sunGlow)"/>
+            <circle cx="860" cy="372" r="52" fill="#fff1c9"/>
+
+            <!-- Awan -->
+            <g class="px px--cloud">
+              <g class="cloud" fill="#f6c9a1" opacity=".6">
+                <ellipse cx="220" cy="150" rx="90" ry="14"/>
+                <ellipse cx="270" cy="136" rx="60" ry="12"/>
+              </g>
+              <g class="cloud cloud--b" fill="#f6c9a1" opacity=".5">
+                <ellipse cx="760" cy="110" rx="110" ry="15"/>
+                <ellipse cx="820" cy="96"  rx="70"  ry="12"/>
+              </g>
+              <g class="cloud" fill="#f6c9a1" opacity=".4">
+                <ellipse cx="1050" cy="190" rx="80" ry="11"/>
+              </g>
+            </g>
+
+            <!-- Bukit berlapis -->
+            <g class="px px--far">
+              <path d="M-60 420C80 360 200 380 330 400S560 350 700 372S960 330 1100 360S1230 380 1260 372V490H-60Z" fill="#7aa3a5"/>
+            </g>
+            <g class="px px--mid">
+              <path d="M-60 440C100 395 260 420 400 432S650 400 800 420S1060 392 1260 425V490H-60Z" fill="#568986"/>
+            </g>
+            <g class="px px--near">
+              <path d="M-60 462C120 430 300 452 480 458S800 440 1000 452S1200 440 1260 456V490H-60Z" fill="#3b7571"/>
+              <g id="trees" fill="#2c615c" opacity=".92"></g>
+            </g>
+
+            <!-- Bagian dalam lubang (terlihat lewat potongan tanah) -->
+            <rect x="1065" y="470" width="34" height="46" fill="#120d09"/>
+
+            <!-- Tanah / fairway -->
+            <use href="#gnd" fill="#3e8c4b"/>
+            <use href="#gnd" fill="url(#stripes)"/>
+            <use href="#gnd" fill="#6cc46a" opacity=".38" clip-path="url(#greenClip)"/>
+            <path d="M0 470H1065M1099 470H1200" stroke="#86d878" stroke-width="3" fill="none"/>
+
+            <!-- Cup -->
+            <path d="M1066 470V516H1098V470" fill="none" stroke="#d9d4c5" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M1061 470H1068M1096 470H1103" stroke="#efe9d8" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Tiang & bendera -->
+            <line x1="1094" y1="516" x2="1094" y2="352" stroke="#f0ece0" stroke-width="3" stroke-linecap="round"/>
+            <g class="flag" id="flag">
+              <path d="M1094 352L1156 370L1094 388Z" fill="#ffb703"/>
+            </g>
+
+            <!-- Tee -->
+            <path d="M333 470L335 470L336.5 466.5L331.5 466.5Z" fill="#f4efe0"/>
+
+            <!-- Bayangan golfer -->
+            <ellipse cx="316" cy="474" rx="96" ry="7" fill="rgba(0,0,0,.26)"/>
+
+            <!-- ===== Golfer ===== -->
+            <g id="golfer" stroke-linecap="round" stroke-linejoin="round">
+              <path id="legL" fill="none" stroke="#1b2838" stroke-width="15"/>
+              <path id="legR" fill="none" stroke="#1b2838" stroke-width="15"/>
+              <ellipse id="shoeL" rx="17" ry="6.5" fill="#f4efe0"/>
+              <ellipse id="shoeR" rx="17" ry="6.5" fill="#f4efe0"/>
+              <path id="neck" fill="none" stroke="#f1c9a5" stroke-width="10"/>
+              <path id="torso" fill="#f3f6fa" stroke="#f3f6fa" stroke-width="10"/>
+              <circle id="head" r="21" fill="#f1c9a5"/>
+              <g id="cap">
+                <path d="M-21 -2A21 21 0 0 1 21 -2Z" fill="#ffb703" stroke="none"/>
+                <path d="M-2 -3Q16 -5 31 3L31 6Q13 3 -2 2Z" fill="#e39d00" stroke="none"/>
+              </g>
+              <path id="armL" fill="none" stroke="#f3f6fa" stroke-width="10"/>
+              <path id="armR" fill="none" stroke="#f3f6fa" stroke-width="10"/>
+              <g id="club">
+                <line x1="0" y1="0" x2="0" y2="136" stroke="#e8edf2" stroke-width="3"/>
+                <line x1="0" y1="0" x2="0" y2="30"  stroke="#20262d" stroke-width="5.5"/>
+                <path d="M-9 134L9 131Q13 131 13 135L12 144L-9 144Z" fill="#cdd5de" stroke="#6c7885" stroke-width=".8" stroke-linejoin="round"/>
+                <path d="M-5 138H8M-5 141H8" stroke="#6c7885" stroke-width=".7" fill="none"/>
+              </g>
+              <circle id="hands" r="6.5" fill="#f1c9a5"/>
+            </g>
+
+            <!-- Jejak ayunan + jejak bola -->
+            <polyline id="swoosh" points="" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+            <polyline id="trail" points="" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 9" opacity=".75"/>
+
+            <!-- Bola -->
+            <circle id="ring" cx="334" cy="458.5" r="11" fill="none" stroke="#fff" stroke-width="2"/>
+            <ellipse id="ballShadow" cx="334" cy="474" rx="9" ry="2.6" fill="rgba(0,0,0,.35)"/>
+            <circle id="ball" cx="334" cy="458.5" r="8" fill="url(#ballGrad)" stroke="#b8c0cc" stroke-width=".6"/>
+
+            <g id="confetti"></g>
+          </svg>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn--primary" id="continueBtn" type="button" hidden>Lanjut</button>
+        </div>
+
+        <p class="sr-only" id="live" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. BIRTHDAY ============ -->
+  <section class="chapter chapter--birthday" id="birthday" data-chapter="3" hidden>
+    <svg class="cat cat--corner-a" viewBox="0 0 64 64" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 26 L10 8 L26 18"/><path d="M50 26 L54 8 L38 18"/>
+        <path d="M12 34 q0 -16 20 -16 t20 16 q0 14 -20 14 t-20 -14Z"/>
+        <path d="M24 32 h.01M40 32 h.01"/><path d="M32 37 v3M28 43 q4 4 8 0"/>
+        <path d="M12 36 L2 33M12 41 L3 43M52 36 L62 33M52 41 L61 43"/>
+      </g>
+    </svg>
+    <svg class="cat cat--corner-b" viewBox="0 0 64 64" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 24 L12 8 L28 16"/><path d="M48 24 L52 8 L36 16"/>
+        <path d="M14 32 q0 -15 18 -15 t18 15 q0 13 -18 13 t-18 -13Z"/>
+        <path d="M24 30 h.01M40 30 h.01"/><path d="M32 34 v3M28 40 q4 4 8 0"/>
+        <path d="M14 34 L4 31M14 39 L5 41M50 34 L60 31M50 39 L59 41"/>
+      </g>
+    </svg>
+    <svg class="cat cat--corner-c" viewBox="0 0 64 64" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 25 L10 7 L27 17"/><path d="M50 25 L54 7 L37 17"/>
+        <path d="M12 33 q0 -16 20 -16 t20 16 q0 14 -20 14 t-20 -14Z"/>
+        <path d="M23 31 h.01M41 31 h.01"/><path d="M32 36 v3M27 42 q5 5 10 0"/>
+        <path d="M12 35 L2 32M12 40 L3 42M52 35 L62 32M52 40 L61 42"/>
+      </g>
+    </svg>
+
+    <div class="birthday-inner">
+      <p class="eyebrow">HAPPY BIRTHDAY</p>
+      <div class="heading-row">
+        <h2 tabindex="-1">Pizzakeju!</h2>
+        <svg class="cat cat--sitting" viewBox="0 0 64 76" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 26 L14 8 L28 18"/>
+            <path d="M46 26 L50 8 L36 18"/>
+            <path d="M14 32 q0 -14 18 -14 t18 14 q0 12 -18 12 t-18 -12Z"/>
+            <path d="M24 30 h.01M40 30 h.01"/>
+            <path d="M32 35 v3M28 40 q4 4 8 0"/>
+            <path d="M14 34 L4 31M14 39 L5 41M50 34 L60 31M50 39 L59 41"/>
+            <path d="M22 50 q10 8 20 0"/>
+            <path d="M26 52 v18M38 52 v18"/>
+            <path d="M26 70 q-8 2 -10 -4M38 70 q8 2 10 -4"/>
+          </g>
+        </svg>
+      </div>
+      <p class="lede">Satu tahun lagi, satu bab baru. Semoga harimu sehangat pelukan kucing.</p>
+
+      <div class="polaroid-grid">
+        <figure class="polaroid">
+          <div class="photo-frame">
+            <span class="photo-hint">Taruh foto di sini</span>
+            <!-- Ganti span di atas dengan: <img src="images/foto-1.jpg" alt="Momen ulang tahun 1"> -->
+          </div>
+          <figcaption>Kucingnya lebih excited dari kita semua</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <div class="photo-frame">
+            <span class="photo-hint">Taruh foto di sini</span>
+            <!-- Ganti span di atas dengan: <img src="images/foto-2.jpg" alt="Momen ulang tahun 2"> -->
+          </div>
+          <figcaption>Selfie terbaik? Yang ada kucingnya.</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <div class="photo-frame">
+            <span class="photo-hint">Taruh foto di sini</span>
+            <!-- Ganti span di atas dengan: <img src="images/foto-3.jpg" alt="Momen ulang tahun 3"> -->
+          </div>
+          <figcaption>Pizzakeju + kucing = kombinasi paling gemas.</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <div class="photo-frame">
+            <span class="photo-hint">Taruh foto di sini</span>
+            <!-- Ganti span di atas dengan: <img src="images/foto-4.jpg" alt="Momen ulang tahun 4"> -->
+          </div>
+          <figcaption>Hari ini semua kucing ikut merayakan.</figcaption>
+        </figure>
+      </div>
+
+      <div class="chapter-actions">
+        <button type="button" class="btn" id="birthday-next">Lanjut</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. QUIZ ============ -->
+  <section class="chapter" id="quiz" data-chapter="4" hidden>
+    <h2 tabindex="-1">Favorite golf ball?</h2>
+
+    <article class="card" id="quiz-card">
+      <form id="quiz-form" novalidate>
+        <label for="quiz-input">Jawabanmu</label>
+        <input id="quiz-input" type="text" name="quiz" autocomplete="off" spellcheck="false">
+        <button type="submit" class="btn btn--full">Jawab</button>
+      </form>
+      <p id="quiz-status" class="status" aria-live="polite"></p>
+    </article>
+  </section>
+
+  <!-- ============ 5. SOKOBAN ============ -->
+  <section class="chapter" id="sokoban" data-chapter="5" hidden>
+    <h2 tabindex="-1">Dorong kotaknya ke lingkaran</h2>
+    <p class="lede">Gerak pakai tombol panah atau WASD. Kucing kecilnya yang jalan.</p>
+
+    <div id="sokoban-board" role="grid" aria-label="Puzzle sokoban"></div>
+
+    <div class="dpad" role="group" aria-label="Kontrol gerak">
+      <button type="button" class="dpad__btn dpad__btn--up" data-dir="-1,0" aria-label="Naik">↑</button>
+      <button type="button" class="dpad__btn dpad__btn--left" data-dir="0,-1" aria-label="Kiri">←</button>
+      <button type="button" class="dpad__btn dpad__btn--down" data-dir="1,0" aria-label="Turun">↓</button>
+      <button type="button" class="dpad__btn dpad__btn--right" data-dir="0,1" aria-label="Kanan">→</button>
+    </div>
+
+    <p id="sokoban-status" class="status" aria-live="polite"></p>
+
+    <div class="chapter-actions chapter-actions--tight">
+      <button type="button" class="btn btn--ghost" id="sokoban-reset">Reset</button>
+      <button type="button" class="btn" id="sokoban-next" hidden>Lanjut</button>
+    </div>
+  </section>
+
+  <!-- ============ 6. BOTTLE ============ -->
+  <section class="chapter chapter--bottle" id="bottle" data-chapter="6" hidden>
+    <h2 tabindex="-1">Botol harapan</h2>
+    <p class="lede">Kocok botolnya, atau ketuk satu per satu. Setiap harapan punya ceritanya sendiri.</p>
+
+    <div class="bottle-stage">
+      <div class="pv-stage">
+        <div class="pvbottle" id="pv-bottle">
+          <div class="pvbottle__cork"></div>
+          <div class="pvbottle__neck"></div>
+          <div class="pvbottle__body" id="pv-bottle-body"></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn" id="shake-btn">Kocok botolnya!</button>
+      <p id="bottle-count" class="counter" aria-live="polite">0 / 10 harapan terbuka</p>
+    </div>
+
+    <div class="chapter-actions">
+      <button type="button" class="btn" id="bottle-next" hidden>Lanjut</button>
+    </div>
+
+    <div class="wish-overlay" id="wish-overlay" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+      <div class="wish-modal">
+        <button type="button" class="wish-modal__close" id="wish-close" aria-label="Tutup">&times;</button>
+        <div class="wish-modal__icon" id="wish-icon" aria-hidden="true"></div>
+        <h3 id="wish-title"></h3>
+        <p id="wish-text"></p>
+        <button type="button" class="btn" id="wish-again">Kocok lagi!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. GALLERY ============ -->
+  <section class="chapter chapter--gallery" id="gallery" data-chapter="7" hidden>
+    <h2 tabindex="-1">Galeri kecil kita</h2>
+    <p class="lede">Beberapa bingkai kosong untuk kenangan yang akan datang.</p>
+
+    <div class="gallery-grid">
+      <figure class="gallery-item">
+        <div class="photo-frame photo-frame--square">
+          <span class="photo-hint">Taruh foto di sini</span>
+          <!-- Ganti dengan <img src="images/galeri-1.jpg" alt="Momen ulang tahun paling hijau"> -->
+        </div>
+        <figcaption>Momen ulang tahun paling hijau</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="photo-frame photo-frame--square">
+          <span class="photo-hint">Taruh foto di sini</span>
+          <!-- Ganti dengan <img src="images/galeri-2.jpg" alt="Tawa yang bikin pipi sakit"> -->
+        </div>
+        <figcaption>Tawa yang bikin pipi sakit</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="photo-frame photo-frame--square">
+          <span class="photo-hint">Taruh foto di sini</span>
+          <!-- Ganti dengan <img src="images/galeri-3.jpg" alt="Potret wajib sebelum kue habis"> -->
+        </div>
+        <figcaption>Potret wajib sebelum kue habis</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="photo-frame photo-frame--square">
+          <span class="photo-hint">Taruh foto di sini</span>
+          <!-- Ganti dengan <img src="images/galeri-4.jpg" alt="Kucing mengawasi kue"> -->
+        </div>
+        <figcaption>Kucing mengawasi kue</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="photo-frame photo-frame--square">
+          <span class="photo-hint">Taruh foto di sini</span>
+          <!-- Ganti dengan <img src="images/galeri-5.jpg" alt="Squad paling berisik"> -->
+        </div>
+        <figcaption>Squad paling berisik</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <div class="photo-frame photo-frame--square">
+          <span class="photo-hint">Taruh foto di sini</span>
+          <!-- Ganti dengan <img src="images/galeri-6.jpg" alt="Sampai jumpa di ulang tahun berikutnya"> -->
+        </div>
+        <figcaption>Sampai jumpa di ulang tahun berikutnya</figcaption>
+      </figure>
+    </div>
+
+    <div class="closing">
+      <p class="closing__text">Selamat ulang tahun, Pizzakeju. Semoga tahun ini penuh tawa, petualangan, dan kucing-kucing lucu.</p>
+      <button type="button" class="btn btn--ghost" id="restart-btn">Ulangi dari awal</button>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
