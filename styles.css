@@ -531,7 +531,9 @@ form > input[type="text"] { margin-bottom: 1rem; }
 }
 
 .bday-photo {
-  width: min(66vw, 340px, 38svh);
+  position: relative;
+  left: clamp(-20px, -1.5vw, -8px);
+  width: min(79.2vw, 408px, 45.6svh);
   margin: 0;
 }
 
@@ -623,7 +625,7 @@ form > input[type="text"] { margin-bottom: 1rem; }
     gap: clamp(10px, 2.5vw, 36px);
   }
 
-  .bday-photo { width: min(32vw, 360px, 42svh); }
+  .bday-photo { width: min(38.4vw, 432px, 50.4svh); }
 
   .birthday-row .hb { max-width: min(50vw, 460px); }
 
@@ -631,6 +633,126 @@ form > input[type="text"] { margin-bottom: 1rem; }
   .hb-b { font-size: clamp(3.6rem, 7vw, 5.8rem); }
   .hb-c { font-size: clamp(1.1rem, 2vw, 1.5rem); }
   .hb-d { font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+}
+
+/* Kucing ulang tahun — animasi happycat2.html diterapkan langsung */
+.bday-cat {
+  position: absolute;
+  right: clamp(12px, 3vw, 36px);
+  bottom: clamp(12px, 3vh, 32px);
+  width: clamp(112px, 20.8vw, 304px);
+  aspect-ratio: 4 / 5;
+}
+
+.bday-cat-stage {
+  position: relative;
+  height: 100%;
+}
+
+.bday-cat-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transform-origin: 50% 94%;
+  animation: catIdle 3.4s ease-in-out infinite;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+@keyframes catIdle {
+  0%, 100% { transform: rotate(-1deg) scale(1, 1); }
+  50% { transform: rotate(1.2deg) scale(1.012, 0.988); }
+}
+
+.bday-cat-img.cat-shake { animation: catShake 1.3s ease-in-out !important; }
+
+@keyframes catShake {
+  0%, 100% { transform: perspective(900px) rotateY(0); }
+  14% { transform: perspective(900px) rotateY(-24deg) rotate(-2deg); }
+  34% { transform: perspective(900px) rotateY(24deg) rotate(2deg); }
+  54% { transform: perspective(900px) rotateY(-20deg) rotate(-2deg); }
+  74% { transform: perspective(900px) rotateY(16deg); }
+  88% { transform: perspective(900px) rotateY(-6deg); }
+}
+
+.bday-cat-img.cat-nod { animation: catNod 1.2s ease-in-out !important; }
+
+@keyframes catNod {
+  0%, 100% { transform: scale(1, 1); }
+  18% { transform: scale(1.03, 0.94); }
+  38% { transform: scale(1, 1.01); }
+  58% { transform: scale(1.03, 0.94); }
+  78% { transform: scale(1, 1); }
+}
+
+.bday-cat-img.cat-tilt { animation: catTilt 2s ease-in-out !important; }
+
+@keyframes catTilt {
+  0%, 100% { transform: rotate(0); }
+  25%, 70% { transform: rotate(-7deg); }
+}
+
+.bday-cat-img.cat-jump { animation: catJump 0.9s cubic-bezier(0.3, 0.6, 0.4, 1) !important; }
+
+@keyframes catJump {
+  0% { transform: scale(1.07, 0.9); }
+  28% { transform: translateY(-12%) scale(0.95, 1.07) rotate(-4deg); }
+  52% { transform: translateY(-15%) scale(0.96, 1.05) rotate(4deg); }
+  78% { transform: translateY(0) scale(1.08, 0.88); }
+  100% { transform: scale(1); }
+}
+
+.bday-cat-img.cat-wiggle { animation: catWiggle 1s ease-in-out !important; }
+
+@keyframes catWiggle {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(-6deg) scale(1.03, 0.97); }
+  35% { transform: rotate(6deg) scale(1.03, 0.97); }
+  55% { transform: rotate(-5deg); }
+  75% { transform: rotate(4deg); }
+}
+
+.bday-cat-msg {
+  position: absolute;
+  top: 3%;
+  right: -2%;
+  padding: 0.45em 0.95em;
+  border-radius: 1.2em 1.2em 1.2em 0.2em;
+  background: #fff;
+  color: #5b2a45;
+  font-family: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(18px, 3.4vh, 28px);
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: scale(0.6) rotate(8deg);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.bday-cat-msg.on {
+  opacity: 1;
+  transform: scale(1) rotate(-4deg);
+}
+
+.bday-heart {
+  position: fixed;
+  z-index: 10;
+  font-size: 26px;
+  pointer-events: none;
+  animation: catHeart 1.4s ease-out forwards !important;
+}
+
+@keyframes catHeart {
+  to { transform: translate(var(--dx), -150px) scale(1.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bday-cat-img { animation: none; }
 }
 
 .photo-frame {
@@ -1037,6 +1159,8 @@ form > input[type="text"] { margin-bottom: 1rem; }
    ========================================================================== */
 @media (max-width: 560px) {
   .chapter { padding-inline: 18px; }
+
+  .bday-photo { left: 0; }
 
   .gallery-grid { grid-template-columns: 1fr; }
 

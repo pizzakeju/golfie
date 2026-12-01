@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiup Lilin — Kue Ulang Tahun Golf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --text: #fff3d6;
+    --accent: #ffd166;
+    --hint: rgba(255, 243, 214, .65);
+  }
+  body.all-out {
+    --text: #3b2f20;
+    --accent: #1f8a4c;
+    --hint: rgba(59, 47, 32, .65);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 35%, #3a2f5b 0%, #14142b 72%);
+    font-family: "Fredoka", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--text);
+    transition: color 1.2s ease;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+  /* "lampu menyala" saat semua lilin padam */
+  .bg-light {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(circle at 50% 35%, #fff9ec 0%, #ffe8c4 80%);
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  body.all-out .bg-light { opacity: 1; }
+
+  main {
+    position: relative; z-index: 1;
+    width: min(560px, 100%);
+    padding: 28px 18px 40px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+
+  .cake {
+    position: relative;
+    width: 100%;
+    container-type: inline-size;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cake img {
+    display: block; width: 100%; height: auto;
+    filter: drop-shadow(0 22px 28px rgba(0,0,0,.4));
+    user-select: none; -webkit-user-drag: none;
+  }
+
+  /* ---------- Lilin ---------- */
+  .candle {
+    position: absolute;
+    width: 8cqw; height: 22cqw;
+    transform: translate(-50%, -100%);
+    background: none; border: 0; padding: 0; margin: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .candle:focus-visible { outline: 2px dashed var(--accent); outline-offset: 2px; border-radius: 8px; }
+
+  .stick {
+    position: absolute; left: 50%; bottom: 0;
+    width: 2.4cqw; height: 9cqw; margin-left: -1.2cqw;
+    border-radius: .5cqw .5cqw .2cqw .2cqw;
+    background: repeating-linear-gradient(-45deg, var(--c) 0 .8cqw, #fff .8cqw 1.6cqw);
+    box-shadow: inset -.5cqw 0 0 rgba(0,0,0,.14), inset .3cqw 0 0 rgba(255,255,255,.35);
+  }
+  .stick::after { /* bayangan di dasar */
+    content: ""; position: absolute; left: 50%; bottom: -.4cqw;
+    width: 4.2cqw; height: 1.1cqw; margin-left: -2.1cqw;
+    background: rgba(0,0,0,.28); border-radius: 50%; filter: blur(.4cqw); z-index: -1;
+  }
+  .wick {
+    position: absolute; left: 50%; bottom: 9cqw;
+    width: .35cqw; height: 1.3cqw; margin-left: -.175cqw;
+    background: #3a2a20; border-radius: .2cqw;
+    transition: background .4s;
+  }
+  .halo {
+    position: absolute; left: 50%; bottom: 6.2cqw;
+    width: 15cqw; height: 15cqw; margin-left: -7.5cqw;
+    background: radial-gradient(circle, rgba(255,205,90,.55) 0%, rgba(255,160,50,.22) 38%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+    animation: glow 1.4s ease-in-out infinite alternate;
+    transition: opacity .5s;
+  }
+  .flame {
+    position: absolute; left: 50%; bottom: 10.2cqw;
+    width: 3.2cqw; height: 5.4cqw; margin-left: -1.6cqw;
+    transform-origin: 50% 100%;
+    pointer-events: none; overflow: visible;
+    filter: drop-shadow(0 0 .8cqw rgba(255,170,40,.9));
+    animation: ignite .45s ease-out, flicker 1.15s ease-in-out .45s infinite;
+    animation-delay: var(--d, 0s), calc(var(--d, 0s) + .45s);
+  }
+  .smoke i {
+    position: absolute; left: 50%; bottom: 11.5cqw;
+    width: 1.6cqw; height: 1.6cqw; margin-left: -.8cqw;
+    background: rgba(225,225,235,.7); border-radius: 50%;
+    filter: blur(.5cqw); opacity: 0; pointer-events: none;
+  }
+
+  /* padam */
+  .candle.out .flame { animation: puff .38s ease-out forwards; }
+  .candle.out .halo { opacity: 0; animation: none; }
+  .candle.out .wick { background: #ff5a1f; box-shadow: 0 0 .6cqw #ff7a30; animation: ember 1.4s ease-out forwards; }
+  .candle.out .smoke i { animation: smoke 2s ease-out forwards; }
+  .candle.out .smoke i:nth-child(2) { animation-delay: .25s; --dx: 2cqw; }
+  .candle.out .smoke i:nth-child(3) { animation-delay: .5s; --dx: -1.5cqw; }
+  .smoke i:nth-child(1) { --dx: .6cqw; }
+
+  @keyframes flicker {
+    0%, 100% { transform: scale(1, 1) rotate(-1.5deg); }
+    25%      { transform: scale(.94, 1.07) rotate(1.8deg); }
+    50%      { transform: scale(1.05, .93) rotate(-.6deg); }
+    75%      { transform: scale(.97, 1.04) rotate(2.2deg); }
+  }
+  @keyframes ignite { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes glow { from { transform: scale(.92); opacity: .85; } to { transform: scale(1.05); opacity: 1; } }
+  @keyframes puff {
+    0%   { transform: scale(1, 1); opacity: 1; }
+    30%  { transform: scale(1.15, .75) skewX(22deg); opacity: 1; }
+    100% { transform: scale(.15, 0) skewX(40deg); opacity: 0; }
+  }
+  @keyframes ember { 0% { opacity: 1; } 100% { background: #3a2a20; box-shadow: none; } }
+  @keyframes smoke {
+    0%   { transform: translate(0, 0) scale(.5); opacity: 0; }
+    15%  { opacity: .75; }
+    100% { transform: translate(var(--dx, 0), -11cqw) scale(2.6); opacity: 0; }
+  }
+
+  /* ---------- Tulisan ---------- */
+  .caption {
+    margin: 1.7rem 0 0;
+    text-align: center;
+    font-weight: 500;
+    font-size: clamp(1.25rem, 5.2vw, 1.85rem);
+    line-height: 1.35;
+    text-wrap: balance;
+    max-width: 22ch;
+  }
+  .caption .b { color: var(--accent); font-weight: 600; transition: color 1.2s; }
+  .status {
+    margin: .9rem 0 0; min-height: 1.5em;
+    font-size: 1rem; color: var(--hint); text-align: center;
+    transition: color 1.2s;
+  }
+  .relight {
+    margin-top: .6rem;
+    font: inherit; font-size: .95rem; font-weight: 500;
+    color: var(--text); background: transparent;
+    border: 1.5px solid currentColor; border-radius: 999px;
+    padding: .45rem 1.1rem; cursor: pointer;
+    opacity: 0; pointer-events: none; transition: opacity .4s;
+  }
+  .relight.show { opacity: .85; pointer-events: auto; }
+  .relight:hover { opacity: 1; }
+
+  /* konfeti */
+  .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+  .confetti i {
+    position: absolute; top: -4vh; width: 10px; height: 16px; border-radius: 2px; opacity: .95;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(112vh) rotate(var(--r, 540deg)); opacity: .9; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flame, .halo { animation: none; }
+    .candle.out .flame { animation: none; opacity: 0; }
+    .candle.out .smoke i { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-light"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd45a"/>
+      <stop offset="1" stop-color="#ff7a18"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<main>
+  <div class="cake" id="cake">
+    <img src="images/cake.png" alt="Kue ulang tahun bertema lapangan golf" width="1241" height="1268" draggable="false">
+  </div>
+
+  <p class="caption">Say <span class="b">Bismillah</span>, make a wish, then blow out the candles</p>
+  <p class="status" id="status" aria-live="polite">Click a candle to blow it out 🕯️</p>
+  <button class="relight" id="relight" type="button">Nyalakan lagi</button>
+</main>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+(function () {
+  var W = 1241, H = 1268;
+  // posisi dasar lilin pada foto (px), warna garis
+  var CANDLES = [
+    { x: 500, y: 388, c: '#ff8fb1' },
+    { x: 640, y: 468, c: '#ffd23f' },
+    { x: 820, y: 452, c: '#b388ff' }
+  ];
+  var cake = document.getElementById('cake');
+  var statusEl = document.getElementById('status');
+  var relightBtn = document.getElementById('relight');
+  var confettiEl = document.getElementById('confetti');
+  var els = [];
+
+  var FLAME = '<svg class="flame" viewBox="0 0 20 34" aria-hidden="true">' +
+    '<path d="M10 0C12 8 20 14 20 23A10 10 0 0 1 0 23C0 14 8 8 10 0Z" fill="url(#fg)"/>' +
+    '<path d="M10 14C11.5 18 15 20 15 25A5 5 0 0 1 5 25C5 20 8.5 18 10 14Z" fill="#fffbe0"/></svg>';
+
+  CANDLES.forEach(function (c, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'candle';
+    b.setAttribute('aria-label', 'Lilin ' + (i + 1) + ' menyala, klik untuk memadamkan');
+    b.style.left = (c.x / W * 100) + '%';
+    b.style.top = (c.y / H * 100) + '%';
+    b.style.setProperty('--c', c.c);
+    b.style.setProperty('--d', (i * 0.17) + 's');
+    b.innerHTML = '<span class="stick"></span><span class="wick"></span>' +
+      '<span class="halo"></span>' + FLAME +
+      '<span class="smoke"><i></i><i></i><i></i></span>';
+    b.addEventListener('click', function (e) { e.stopPropagation(); blow(i); });
+    cake.appendChild(b);
+    els.push(b);
+  });
+
+  // klik di bagian kue lain = tiup semua lilin
+  cake.addEventListener('click', function () { blowAll(); });
+
+  function litCount() { return els.filter(function (e) { return !e.classList.contains('out'); }).length; }
+
+  function blow(i) {
+    var el = els[i];
+    if (el.classList.contains('out')) return;
+    el.classList.add('out');
+    el.setAttribute('aria-label', 'Lilin ' + (i + 1) + ' padam');
+    update();
+  }
+  function blowAll() {
+    els.forEach(function (el, i) { setTimeout(function () { blow(i); }, i * 140); });
+  }
+
+  function update() {
+    var left = litCount();
+    var any = left < els.length;
+    relightBtn.classList.toggle('show', any);
+    if (left === 0) {
+      document.body.classList.add('all-out');
+      statusEl.textContent = 'Alhamdulillah! Selamat ulang tahun 🎉 Semoga wish-mu terkabul ✨';
+      burst();
+    } else if (any) {
+      document.body.classList.remove('all-out');
+      statusEl.textContent = 'Masih ' + left + ' lilin menyala… tiup lagi! 💨';
+    } else {
+      document.body.classList.remove('all-out');
+      statusEl.textContent = 'Click a candle to blow it out 🕯️';
+    }
+  }
+
+  relightBtn.addEventListener('click', function () {
+    els.forEach(function (el, i) {
+      el.classList.remove('out');
+      el.setAttribute('aria-label', 'Lilin ' + (i + 1) + ' menyala, klik untuk memadamkan');
+      // mulai ulang animasi nyala
+      var f = el.querySelector('.flame');
+      f.style.animation = 'none'; void f.getBoundingClientRect(); f.style.animation = '';
+    });
+    update();
+  });
+
+  function burst() {
+    var colors = ['#ff8fb1', '#ffd23f', '#b388ff', '#4cc9a0', '#59a8ff', '#ff7a45'];
+    for (var n = 0; n < 40; n++) {
+      var p = document.createElement('i');
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.background = colors[n % colors.length];
+      p.style.animationDuration = (2.4 + Math.random() * 2.2) + 's';
+      p.style.animationDelay = (Math.random() * .5) + 's';
+      p.style.setProperty('--r', (Math.random() * 900 - 450) + 'deg');
+      p.style.width = (6 + Math.random() * 7) + 'px';
+      confettiEl.appendChild(p);
+      (function (node) { setTimeout(function () { node.remove(); }, 5500); })(p);
+    }
+  }
+})();
+</script>
+</body>
+</html>

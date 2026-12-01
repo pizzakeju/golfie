@@ -457,7 +457,78 @@ function initGolf() {
 /* ==========================================================================
    3. Birthday
    ========================================================================== */
+const CAT_ACTS = [
+  { c: "cat-shake", d: 1300, m: ["Nggak mau!", "Gak, gak, gak!", "Nggak ah~"] },
+  { c: "cat-nod", d: 1200, m: ["Iya, iya!", "Setuju!", "Oke deh!"] },
+  { c: "cat-tilt", d: 2000, m: ["Hmm?", "Apa tuh?", "Kamu ngomong apa?"] },
+  { c: "cat-jump", d: 900, m: ["Meong!", "Selamat ulang tahun!", "Mana kuenya?"], h: 1 },
+  { c: "cat-wiggle", d: 1000, m: ["Prrrr...", "Miaw~", "Senangnya!"], h: 1 },
+];
+
+function initBirthdayCat() {
+  const section = document.getElementById("birthday");
+  const cat = document.getElementById("bday-cat");
+  const msg = document.getElementById("bday-cat-msg");
+  if (!section || !cat || !msg) return;
+
+  let last = -1;
+  let wi = 0;
+  let busy = false;
+
+  function hearts() {
+    const r = cat.getBoundingClientRect();
+    for (let i = 0; i < 5; i++) {
+      const h = document.createElement("div");
+      h.className = "bday-heart";
+      h.textContent = "\u{1F497}";
+      h.style.left = (r.left + r.width * (0.3 + Math.random() * 0.4)) + "px";
+      h.style.top = (r.top + r.height * 0.3) + "px";
+      h.style.setProperty("--dx", ((Math.random() - 0.5) * 140) + "px");
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1500);
+    }
+  }
+
+  function pick() {
+    let i;
+    do {
+      i = Math.floor(Math.random() * CAT_ACTS.length);
+    } while (i === last);
+    last = i;
+    return i;
+  }
+
+  function run(i) {
+    if (busy) return;
+    busy = true;
+    const a = CAT_ACTS[i];
+    cat.classList.add(a.c);
+    msg.textContent = a.m[wi++ % a.m.length];
+    msg.classList.add("on");
+    if (a.h) hearts();
+    setTimeout(() => {
+      cat.classList.remove(a.c);
+      msg.classList.remove("on");
+      busy = false;
+    }, a.d);
+  }
+
+  function next() {
+    if (section.hidden) {
+      setTimeout(next, 1000);
+      return;
+    }
+    const i = pick();
+    run(i);
+    setTimeout(next, CAT_ACTS[i].d + 1200 + Math.random() * 1200);
+  }
+
+  setTimeout(next, 900);
+  cat.addEventListener("click", () => run(pick()));
+}
+
 function initBirthday() {
+  initBirthdayCat();
   document.getElementById("birthday-next").addEventListener("click", () => {
     unlockChapter("quiz");
   });
