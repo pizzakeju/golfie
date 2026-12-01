@@ -175,7 +175,7 @@ function initCake() {
     const left = litCount();
 
     if (left === 0) {
-      status.textContent = "Alhamdulillah! Happy birthday. May every wish come true.";
+      status.textContent = "All candles are out! Happy birthday. May every wish come true.";
       if (!celebrated) {
         celebrated = true;
         nextBtn.hidden = false;
