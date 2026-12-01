@@ -1,7 +1,7 @@
 /* ==========================================================================
    Birthday Golf Site — linear chapter flow, no persistence
    ========================================================================== */
-const CHAPTER_ORDER = ["password", "swing", "birthday", "quiz", "sokoban", "bottle", "gallery"];
+const CHAPTER_ORDER = ["password", "cake", "swing", "birthday", "quiz", "sokoban", "bottle", "gallery"];
 
 const CAT_FACE =
   '<svg viewBox="0 0 40 40" aria-hidden="true">' +
@@ -91,7 +91,7 @@ function initPassword() {
       input.disabled = true;
       form.querySelector("button").disabled = true;
       burstConfetti();
-      unlockChapter("swing");
+      unlockChapter("cake");
       return;
     }
 
@@ -103,7 +103,115 @@ function initPassword() {
 }
 
 /* ==========================================================================
-   2. Swing — full golf scene ported from golf.html
+   2. Cake — candle-blowing mechanic ported from happycake.html
+   ========================================================================== */
+function initCake() {
+  const cake = document.getElementById("cake-photo");
+  if (!cake) return;
+
+  const status = document.getElementById("cake-status");
+  const relightBtn = document.getElementById("cake-relight");
+  const nextBtn = document.getElementById("cake-next");
+
+  const W = 1241;
+  const H = 1268;
+  const CANDLES = [
+    { x: 500, y: 388, c: "#ff8fb1" },
+    { x: 640, y: 468, c: "#ffd23f" },
+    { x: 820, y: 452, c: "#b388ff" },
+  ];
+
+  const FLAME =
+    '<svg class="cake-flame" viewBox="0 0 20 34" aria-hidden="true">' +
+      '<path d="M10 0C12 8 20 14 20 23A10 10 0 0 1 0 23C0 14 8 8 10 0Z" fill="url(#cake-flame)"/>' +
+      '<path d="M10 14C11.5 18 15 20 15 25A5 5 0 0 1 5 25C5 20 8.5 18 10 14Z" fill="#fffbe0"/>' +
+    '</svg>';
+
+  const candles = [];
+  let celebrated = false;
+
+  CANDLES.forEach((data, index) => {
+    const candle = document.createElement("button");
+    candle.type = "button";
+    candle.className = "cake-candle";
+    candle.setAttribute("aria-label", `Candle ${index + 1} is lit. Click to blow it out.`);
+    candle.style.left = `${(data.x / W) * 100}%`;
+    candle.style.top = `${(data.y / H) * 100}%`;
+    candle.style.setProperty("--c", data.c);
+    candle.style.setProperty("--d", `${index * 0.17}s`);
+    candle.innerHTML =
+      '<span class="cake-stick"></span><span class="cake-wick"></span>' +
+      '<span class="cake-halo"></span>' + FLAME +
+      '<span class="cake-smoke"><i></i><i></i><i></i></span>';
+    candle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      blow(index);
+    });
+    cake.append(candle);
+    candles.push(candle);
+  });
+
+  cake.addEventListener("click", blowAll);
+  relightBtn.addEventListener("click", relight);
+  nextBtn.addEventListener("click", () => unlockChapter("swing"));
+
+  function litCount() {
+    return candles.filter((candle) => !candle.classList.contains("out")).length;
+  }
+
+  function blow(index) {
+    const candle = candles[index];
+    if (candle.classList.contains("out")) return;
+    candle.classList.add("out");
+    candle.setAttribute("aria-label", `Candle ${index + 1} is out.`);
+    update();
+  }
+
+  function blowAll() {
+    candles.forEach((candle, index) => {
+      window.setTimeout(() => blow(index), index * 140);
+    });
+  }
+
+  function relight() {
+    candles.forEach((candle, index) => {
+      candle.classList.remove("out");
+      candle.setAttribute("aria-label", `Candle ${index + 1} is lit. Click to blow it out.`);
+      const flame = candle.querySelector(".cake-flame");
+      flame.style.animation = "none";
+      void flame.getBoundingClientRect();
+      flame.style.animation = "";
+    });
+    update();
+  }
+
+  function update() {
+    const left = litCount();
+    const any = left < candles.length;
+
+    relightBtn.hidden = !any;
+
+    if (left === 0) {
+      status.textContent = "Alhamdulillah! Happy birthday. May every wish come true.";
+      if (!celebrated) {
+        celebrated = true;
+        nextBtn.hidden = false;
+        burstConfetti();
+      }
+      return;
+    }
+
+    nextBtn.hidden = !celebrated;
+    status.textContent = any
+      ? `${left} candle${left === 1 ? "" : "s"} still lit — blow again.`
+      : "Click a candle to blow it out.";
+  }
+
+  update();
+}
+
+/* ==========================================================================
+   3. Swing — full golf scene ported from golf.html
    ========================================================================== */
 function initGolf() {
   const root = document.getElementById("golf");
@@ -1307,6 +1415,7 @@ function initBallRain() {
 document.addEventListener("DOMContentLoaded", () => {
   initBallRain();
   initPassword();
+  initCake();
   initGolf();
   initBirthday();
   initQuiz();

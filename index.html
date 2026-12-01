@@ -8,10 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Gaegu:wght@300;400;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261202k">
-<script src="script.js?v=20261202k" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261202l">
+<script src="script.js?v=20261202l" defer></script>
 <body>
 <canvas id="ball-rain" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="cake-flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd45a"/>
+      <stop offset="1" stop-color="#ff7a18"/>
+    </linearGradient>
+  </defs>
+</svg>
 <main id="app">
   <h1 class="visually-hidden">Pizzakeju's birthday</h1>
 
@@ -28,8 +36,27 @@
     </div>
   </section>
 
-  <!-- ============ 2. SWING ============ -->
-  <section class="chapter chapter--swing" id="swing" data-chapter="2" hidden>
+  <!-- ============ 2. CAKE ============ -->
+  <section class="chapter chapter--cake" id="cake" data-chapter="2" hidden>
+    <div class="cake-scene">
+      <h2 class="visually-hidden" tabindex="-1">Blow out the candles</h2>
+
+      <div class="cake-photo" id="cake-photo">
+        <img src="images/cake.png" alt="Golf-themed birthday cake with three candles" width="1241" height="1268" draggable="false">
+      </div>
+
+      <p class="cake-caption">Say <span class="cake-caption__accent">Bismillah</span>, make a wish, then blow out the candles</p>
+      <p class="status" id="cake-status" aria-live="polite">Click a candle to blow it out.</p>
+
+      <div class="chapter-actions cake-actions">
+        <button type="button" class="btn btn--ghost" id="cake-relight" hidden>Light them again</button>
+        <button type="button" class="btn" id="cake-next" hidden>Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. SWING ============ -->
+  <section class="chapter chapter--swing" id="swing" data-chapter="3" hidden>
     <div class="golf" id="golf">
       <div class="golf__inner">
 
@@ -166,8 +193,8 @@
     </div>
   </section>
 
-  <!-- ============ 3. BIRTHDAY ============ -->
-  <section class="chapter chapter--birthday" id="birthday" data-chapter="3" hidden>
+  <!-- ============ 4. BIRTHDAY ============ -->
+  <section class="chapter chapter--birthday" id="birthday" data-chapter="4" hidden>
     <div class="birthday-inner">
       <div class="birthday-row">
         <figure class="bday-photo">
@@ -194,8 +221,8 @@
     </div>
   </section>
 
-  <!-- ============ 4. QUIZ ============ -->
-  <section class="chapter" id="quiz" data-chapter="4" hidden>
+  <!-- ============ 5. QUIZ ============ -->
+  <section class="chapter" id="quiz" data-chapter="5" hidden>
     <h2 tabindex="-1">Favorite golf ball?</h2>
 
     <article class="card" id="quiz-card">
@@ -208,8 +235,8 @@
     </article>
   </section>
 
-  <!-- ============ 5. SOKOBAN ============ -->
-  <section class="chapter" id="sokoban" data-chapter="5" hidden>
+  <!-- ============ 6. SOKOBAN ============ -->
+  <section class="chapter" id="sokoban" data-chapter="6" hidden>
     <h2 tabindex="-1">Push the boxes onto the circles</h2>
     <p class="lede">Move with the arrow keys or WASD. The little cat does the walking.</p>
 
@@ -230,8 +257,8 @@
     </div>
   </section>
 
-  <!-- ============ 6. BOTTLE ============ -->
-  <section class="chapter chapter--bottle" id="bottle" data-chapter="6" hidden>
+  <!-- ============ 7. BOTTLE ============ -->
+  <section class="chapter chapter--bottle" id="bottle" data-chapter="7" hidden>
     <h2 tabindex="-1">Bottle of Wishes</h2>
     <p class="lede">Shake the bottle, or tap one by one. Every wish has its own story.</p>
 
@@ -263,8 +290,8 @@
     </div>
   </section>
 
-  <!-- ============ 6. GALLERY ============ -->
-  <section class="chapter chapter--gallery" id="gallery" data-chapter="7" hidden>
+  <!-- ============ 8. GALLERY ============ -->
+  <section class="chapter chapter--gallery" id="gallery" data-chapter="8" hidden>
     <h2 tabindex="-1">Our little gallery</h2>
     <p class="lede">A few empty frames for the memories to come.</p>
 
