@@ -848,7 +848,7 @@ form > input[type="text"] { margin-bottom: 1rem; }
   .hb-d { font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
 }
 
-/* Yuki birthday cat — animasi happycat2.html diterapkan langsung */
+/* Yuki birthday animation — ported from happycat3.html */
 .bday-cat {
   position: absolute;
   right: clamp(12px, 3vw, 36px);
