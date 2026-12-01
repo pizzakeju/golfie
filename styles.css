@@ -15,8 +15,8 @@
   --line: #bcd2a8;
   --radius: 18px;
   --shadow: 0 12px 30px rgba(47, 93, 58, 0.15);
-  --font-display: "Lora", Georgia, serif;
-  --font-script: "Caveat", "Gaegu", cursive;
+  --font-display: "Gaegu", "Comic Sans MS", cursive;
+  --font-script: "Gaegu", "Comic Sans MS", cursive;
   --font-body: "Gaegu", "Comic Sans MS", cursive;
 }
 
@@ -65,7 +65,7 @@ h2 {
   max-width: 100%;
   margin: 0 0 0.4em;
   font-size: clamp(1.6rem, 5vw, 2.6rem);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
@@ -158,7 +158,7 @@ p { margin: 0 0 1em; }
   margin: 0 0 0.6em;
   font-family: var(--font-display);
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--leaf-deep);
@@ -706,7 +706,7 @@ form > input[type="text"] { margin-bottom: 1rem; }
 }
 
 /* ==========================================================================
-   3. Birthday - foto + judul kartu ucapan
+   4. Birthday - foto + judul kartu ucapan
    ========================================================================== */
 .chapter--birthday {
   position: relative;
@@ -797,7 +797,7 @@ form > input[type="text"] { margin-bottom: 1rem; }
 
 .hb-a {
   font-family: var(--font-script);
-  font-weight: 500;
+  font-weight: 700;
   font-size: clamp(1.4rem, 6vw, 2.2rem);
   color: #d6708e;
   transform: rotate(-4deg);
@@ -805,8 +805,8 @@ form > input[type="text"] { margin-bottom: 1rem; }
 }
 
 .hb-b {
-  font-family: "Lora", Georgia, serif;
-  font-weight: 500;
+  font-family: var(--font-body);
+  font-weight: 700;
   font-size: clamp(2.8rem, 15vw, 5rem);
   line-height: 0.95;
   color: var(--leaf-deep);
@@ -848,7 +848,7 @@ form > input[type="text"] { margin-bottom: 1rem; }
   .hb-d { font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
 }
 
-/* Kucing ulang tahun — animasi happycat2.html diterapkan langsung */
+/* Yuki birthday cat — animasi happycat2.html diterapkan langsung */
 .bday-cat {
   position: absolute;
   right: clamp(12px, 3vw, 36px);
@@ -968,41 +968,6 @@ form > input[type="text"] { margin-bottom: 1rem; }
   .bday-cat-img { animation: none; }
 }
 
-.photo-frame {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 5;
-  background:
-    repeating-linear-gradient(45deg, rgba(47, 93, 58, 0.05) 0 10px, transparent 10px 20px),
-    var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.photo-frame--square { aspect-ratio: 1 / 1; }
-
-.photo-hint {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #96a08a;
-  text-align: center;
-  padding: 0.5rem;
-}
-
-.photo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.photo-frame:has(img) .photo-hint { display: none; }
-
 /* ==========================================================================
    4. Minigame
    ========================================================================== */
@@ -1113,7 +1078,7 @@ form > input[type="text"] { margin-bottom: 1rem; }
 .dpad__btn--right { grid-column: 3; grid-row: 2; }
 
 /* ==========================================================================
-   5. Bottle — mekanik botol dari mini-bottle-shake-pvstore
+   7. Bottle — mekanik botol dari mini-bottle-shake-pvstore
    ========================================================================== */
 .chapter--bottle {
   --bw: clamp(130px, calc((100svh - 380px) / 2), 220px);
@@ -1276,7 +1241,7 @@ form > input[type="text"] { margin-bottom: 1rem; }
 .wish-modal h3 {
   margin: 0 0 0.5rem;
   font-size: 1.5rem;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--leaf-deep);
 }
 
@@ -1303,27 +1268,35 @@ form > input[type="text"] { margin-bottom: 1rem; }
 /* ==========================================================================
    6. Gallery
    ========================================================================== */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 2.5vw, 20px);
-  margin-top: 2rem;
+.gallery-frame {
+  width: min(88vw, 680px, 68svh);
+  margin: clamp(24px, 5vh, 48px) auto 0;
+  padding: clamp(12px, 1.8vw, 20px);
+  background:
+    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 6px),
+    linear-gradient(135deg, #a57445, #6b4222 38%, #9a6a3c 58%, #5a351b);
+  border: 1px solid #3b2513;
+  border-radius: 5px;
+  box-shadow:
+    0 30px 60px -22px rgba(31, 45, 25, 0.6),
+    inset 0 3px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.35);
 }
 
-@media (min-width: 720px) {
-  .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gallery-frame__mat {
+  padding: clamp(14px, 2.4vw, 28px);
+  background: #f8f2e6;
+  box-shadow:
+    inset 0 0 0 1px rgba(47, 93, 58, 0.18),
+    inset 0 8px 20px rgba(47, 93, 58, 0.18);
 }
 
-.gallery-item { margin: 0; }
-
-.gallery-item figcaption {
-  margin-top: 0.6rem;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 400;
-  color: var(--muted);
-  text-align: center;
-  line-height: 1.35;
+.gallery-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1199 / 1312;
+  object-fit: cover;
 }
 
 .closing {
@@ -1338,7 +1311,7 @@ form > input[type="text"] { margin-bottom: 1rem; }
   margin: 0 auto 1.5rem;
   font-family: var(--font-display);
   font-size: clamp(1.1rem, 3vw, 1.4rem);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.4;
   color: var(--leaf-deep);
 }
@@ -1376,8 +1349,6 @@ form > input[type="text"] { margin-bottom: 1rem; }
   .chapter { padding-inline: 18px; }
 
   .bday-photo { left: 0; }
-
-  .gallery-grid { grid-template-columns: 1fr; }
 
   .card { padding: 16px 12px; }
 

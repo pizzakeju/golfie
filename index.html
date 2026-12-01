@@ -7,9 +7,9 @@
 <meta name="description" content="A little birthday message for Pizzakeju: one golf swing, one bottle of wishes, and plenty of sweet moments.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Gaegu:wght@300;400;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261202l">
-<script src="script.js?v=20261202l" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261202n">
+<script src="script.js?v=20261202n" defer></script>
 <body>
 <canvas id="ball-rain" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -49,7 +49,6 @@
       <p class="status" id="cake-status" aria-live="polite">Click a candle to blow it out.</p>
 
       <div class="chapter-actions cake-actions">
-        <button type="button" class="btn btn--ghost" id="cake-relight" hidden>Light them again</button>
         <button type="button" class="btn" id="cake-next" hidden>Continue</button>
       </div>
     </div>
@@ -215,7 +214,7 @@
 
     <div class="bday-cat">
       <div class="bday-cat-stage">
-<img class="bday-cat-img" id="bday-cat" draggable="false" alt="Cat wearing a birthday hat" src="images/cat.png">
+<img class="bday-cat-img" id="bday-cat" draggable="false" alt="Yuki wearing a birthday hat" src="images/cat.png">
         <div class="bday-cat-msg" id="bday-cat-msg"></div>
       </div>
     </div>
@@ -238,7 +237,7 @@
   <!-- ============ 6. SOKOBAN ============ -->
   <section class="chapter" id="sokoban" data-chapter="6" hidden>
     <h2 tabindex="-1">Push the boxes onto the circles</h2>
-    <p class="lede">Move with the arrow keys or WASD. The little cat does the walking.</p>
+    <p class="lede">Move with the arrow keys or WASD. Yuki does the walking.</p>
 
     <div id="sokoban-board" role="grid" aria-label="Sokoban puzzle"></div>
 
@@ -292,53 +291,13 @@
 
   <!-- ============ 8. GALLERY ============ -->
   <section class="chapter chapter--gallery" id="gallery" data-chapter="8" hidden>
-    <h2 tabindex="-1">Our little gallery</h2>
-    <p class="lede">A few empty frames for the memories to come.</p>
+    <h2 class="visually-hidden" tabindex="-1">A framed memory</h2>
 
-    <div class="gallery-grid">
-      <figure class="gallery-item">
-        <div class="photo-frame photo-frame--square">
-          <span class="photo-hint">Put a photo here</span>
-          <!-- Ganti dengan <img src="images/galeri-1.jpg" alt="Momen ulang tahun paling hijau"> -->
-        </div>
-        <figcaption>The greenest birthday moment</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="photo-frame photo-frame--square">
-          <span class="photo-hint">Put a photo here</span>
-          <!-- Ganti dengan <img src="images/galeri-2.jpg" alt="Tawa yang bikin pipi sakit"> -->
-        </div>
-        <figcaption>Laughter that makes your cheeks hurt</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="photo-frame photo-frame--square">
-          <span class="photo-hint">Put a photo here</span>
-          <!-- Ganti dengan <img src="images/galeri-3.jpg" alt="Potret wajib sebelum kue habis"> -->
-        </div>
-        <figcaption>A must-have portrait before the cake is gone</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="photo-frame photo-frame--square">
-          <span class="photo-hint">Put a photo here</span>
-          <!-- Ganti dengan <img src="images/galeri-4.jpg" alt="Kue ulang tahun favorit"> -->
-        </div>
-        <figcaption>Favorite birthday cake</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="photo-frame photo-frame--square">
-          <span class="photo-hint">Put a photo here</span>
-          <!-- Ganti dengan <img src="images/galeri-5.jpg" alt="Squad paling berisik"> -->
-        </div>
-        <figcaption>The noisiest squad</figcaption>
-      </figure>
-      <figure class="gallery-item">
-        <div class="photo-frame photo-frame--square">
-          <span class="photo-hint">Put a photo here</span>
-          <!-- Ganti dengan <img src="images/galeri-6.jpg" alt="Sampai jumpa di ulang tahun berikutnya"> -->
-        </div>
-        <figcaption>See you next birthday</figcaption>
-      </figure>
-    </div>
+    <figure class="gallery-frame">
+      <div class="gallery-frame__mat">
+        <img src="images/foto2.jpeg" alt="A framed birthday photo for Pizzakeju" width="1199" height="1312">
+      </div>
+    </figure>
 
     <div class="closing">
       <p class="closing__text">Happy birthday, Pizzakeju. May this year be full of laughter, adventure, and sweet moments.</p>

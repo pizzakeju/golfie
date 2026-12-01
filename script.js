@@ -110,7 +110,6 @@ function initCake() {
   if (!cake) return;
 
   const status = document.getElementById("cake-status");
-  const relightBtn = document.getElementById("cake-relight");
   const nextBtn = document.getElementById("cake-next");
 
   const W = 1241;
@@ -152,7 +151,6 @@ function initCake() {
   });
 
   cake.addEventListener("click", blowAll);
-  relightBtn.addEventListener("click", relight);
   nextBtn.addEventListener("click", () => unlockChapter("swing"));
 
   function litCount() {
@@ -173,23 +171,8 @@ function initCake() {
     });
   }
 
-  function relight() {
-    candles.forEach((candle, index) => {
-      candle.classList.remove("out");
-      candle.setAttribute("aria-label", `Candle ${index + 1} is lit. Click to blow it out.`);
-      const flame = candle.querySelector(".cake-flame");
-      flame.style.animation = "none";
-      void flame.getBoundingClientRect();
-      flame.style.animation = "";
-    });
-    update();
-  }
-
   function update() {
     const left = litCount();
-    const any = left < candles.length;
-
-    relightBtn.hidden = !any;
 
     if (left === 0) {
       status.textContent = "Alhamdulillah! Happy birthday. May every wish come true.";
@@ -202,9 +185,7 @@ function initCake() {
     }
 
     nextBtn.hidden = !celebrated;
-    status.textContent = any
-      ? `${left} candle${left === 1 ? "" : "s"} still lit — blow again.`
-      : "Click a candle to blow it out.";
+    status.textContent = `${left} candle${left === 1 ? "" : "s"} still lit — blow again.`;
   }
 
   update();
@@ -563,14 +544,14 @@ function initGolf() {
 }
 
 /* ==========================================================================
-   3. Birthday
+   4. Birthday
    ========================================================================== */
 const CAT_ACTS = [
-  { c: "cat-shake", d: 1300, m: ["Nggak mau!", "Gak, gak, gak!", "Nggak ah~"] },
-  { c: "cat-nod", d: 1200, m: ["Iya, iya!", "Setuju!", "Oke deh!"] },
-  { c: "cat-tilt", d: 2000, m: ["Hmm?", "Apa tuh?", "Kamu ngomong apa?"] },
-  { c: "cat-jump", d: 900, m: ["Meong!", "Selamat ulang tahun!", "Mana kuenya?"], h: 1 },
-  { c: "cat-wiggle", d: 1000, m: ["Prrrr...", "Miaw~", "Senangnya!"], h: 1 },
+  { c: "cat-shake", d: 1300, m: ["No way!", "Nope, nope, nope!", "Not happening~"] },
+  { c: "cat-nod", d: 1200, m: ["Yes, yes!", "Agreed!", "Okay then!"] },
+  { c: "cat-tilt", d: 2000, m: ["Hmm?", "What's that?", "What did you say?"] },
+  { c: "cat-jump", d: 900, m: ["Meow!", "Happy birthday!", "Where's the cake?"], h: 1 },
+  { c: "cat-wiggle", d: 1000, m: ["Prrrr...", "Meow~", "So happy!"], h: 1 },
 ];
 
 function initBirthdayCat() {
@@ -643,7 +624,7 @@ function initBirthday() {
 }
 
 /* ==========================================================================
-   4a. Quiz
+   5. Quiz
    ========================================================================== */
 function initQuiz() {
   const card = document.getElementById("quiz-card");
@@ -657,7 +638,7 @@ function initQuiz() {
 
     if (answer === "titleist v1") {
       status.classList.remove("is-error");
-      status.textContent = "Correct! Now help the cat push the boxes.";
+      status.textContent = "Correct! Now help Yuki push the boxes.";
       input.disabled = true;
       form.querySelector("button").disabled = true;
       unlockChapter("sokoban");
@@ -672,7 +653,7 @@ function initQuiz() {
 }
 
 /* ==========================================================================
-   4b. Sokoban — papan acak dengan obstacle, selalu bisa diselesaikan
+   6. Sokoban — papan acak dengan obstacle, selalu bisa diselesaikan
    ========================================================================== */
 const GRID_SIZE = 7;
 const INNER_MAX = GRID_SIZE - 2;
@@ -894,7 +875,7 @@ function initSokoban() {
 }
 
 /* ==========================================================================
-   5. Bottle — mekanik botol dari mini-bottle-shake-pvstore
+   7. Bottle — mekanik botol dari mini-bottle-shake-pvstore
    ========================================================================== */
 const WISH_ICONS = {
   health: '<path d="M16 28C5 20 3 12 8 8c4-3 7 0 8 3 1-3 4-6 8-3 5 4 3 12-8 20z" fill="#ff5d7a"/><path d="M16 12v8M12 16h8" fill="none" stroke-width="2.6"/>',
@@ -1133,7 +1114,7 @@ function initBottle() {
 }
 
 /* ==========================================================================
-   6. Gallery
+   8. Gallery
    ========================================================================== */
 function initGallery() {
   document.getElementById("restart-btn").addEventListener("click", () => {
