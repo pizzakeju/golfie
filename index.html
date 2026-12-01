@@ -194,53 +194,34 @@
     </svg>
 
     <div class="birthday-inner">
-      <p class="eyebrow">HAPPY BIRTHDAY</p>
-      <div class="heading-row">
-        <h2 tabindex="-1">Pizzakeju!</h2>
-        <svg class="cat cat--sitting" viewBox="0 0 64 76" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 26 L14 8 L28 18"/>
-            <path d="M46 26 L50 8 L36 18"/>
-            <path d="M14 32 q0 -14 18 -14 t18 14 q0 12 -18 12 t-18 -12Z"/>
-            <path d="M24 30 h.01M40 30 h.01"/>
-            <path d="M32 35 v3M28 40 q4 4 8 0"/>
-            <path d="M14 34 L4 31M14 39 L5 41M50 34 L60 31M50 39 L59 41"/>
-            <path d="M22 50 q10 8 20 0"/>
-            <path d="M26 52 v18M38 52 v18"/>
-            <path d="M26 70 q-8 2 -10 -4M38 70 q8 2 10 -4"/>
-          </g>
-        </svg>
-      </div>
-      <p class="lede">Satu tahun lagi, satu bab baru. Semoga harimu sehangat pelukan kucing.</p>
+      <div class="birthday-layout">
+        <div class="birthday-copy">
+          <p class="eyebrow">HAPPY BIRTHDAY</p>
+          <div class="heading-row">
+            <h2 tabindex="-1">Pizzakeju!</h2>
+            <svg class="cat cat--sitting" viewBox="0 0 64 76" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 26 L14 8 L28 18"/>
+                <path d="M46 26 L50 8 L36 18"/>
+                <path d="M14 32 q0 -14 18 -14 t18 14 q0 12 -18 12 t-18 -12Z"/>
+                <path d="M24 30 h.01M40 30 h.01"/>
+                <path d="M32 35 v3M28 40 q4 4 8 0"/>
+                <path d="M14 34 L4 31M14 39 L5 41M50 34 L60 31M50 39 L59 41"/>
+                <path d="M22 50 q10 8 20 0"/>
+                <path d="M26 52 v18M38 52 v18"/>
+                <path d="M26 70 q-8 2 -10 -4M38 70 q8 2 10 -4"/>
+              </g>
+            </svg>
+          </div>
+          <p class="lede">Satu tahun lagi, satu bab baru. Semoga harimu sehangat pelukan kucing.</p>
+        </div>
 
-      <div class="polaroid-grid">
-        <figure class="polaroid">
+        <figure class="polaroid birthday-photo">
           <div class="photo-frame">
             <span class="photo-hint">Taruh foto di sini</span>
-            <!-- Ganti span di atas dengan: <img src="images/foto-1.jpg" alt="Momen ulang tahun 1"> -->
+            <!-- Ganti span di atas dengan: <img src="images/foto-1.jpg" alt="Momen ulang tahun"> -->
           </div>
           <figcaption>Kucingnya lebih excited dari kita semua</figcaption>
-        </figure>
-        <figure class="polaroid">
-          <div class="photo-frame">
-            <span class="photo-hint">Taruh foto di sini</span>
-            <!-- Ganti span di atas dengan: <img src="images/foto-2.jpg" alt="Momen ulang tahun 2"> -->
-          </div>
-          <figcaption>Selfie terbaik? Yang ada kucingnya.</figcaption>
-        </figure>
-        <figure class="polaroid">
-          <div class="photo-frame">
-            <span class="photo-hint">Taruh foto di sini</span>
-            <!-- Ganti span di atas dengan: <img src="images/foto-3.jpg" alt="Momen ulang tahun 3"> -->
-          </div>
-          <figcaption>Pizzakeju + kucing = kombinasi paling gemas.</figcaption>
-        </figure>
-        <figure class="polaroid">
-          <div class="photo-frame">
-            <span class="photo-hint">Taruh foto di sini</span>
-            <!-- Ganti span di atas dengan: <img src="images/foto-4.jpg" alt="Momen ulang tahun 4"> -->
-          </div>
-          <figcaption>Hari ini semua kucing ikut merayakan.</figcaption>
         </figure>
       </div>
 
@@ -376,5 +357,12 @@
   </section>
 
 </main>
+
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<button type="button" class="music-toggle" id="music-toggle" aria-label="Putar musik" aria-pressed="false">
+  <span class="music-toggle__bars" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </span>
+</button>
 </body>
 </html>

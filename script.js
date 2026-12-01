@@ -959,6 +959,59 @@ function initGallery() {
 }
 
 /* ==========================================================================
+   Music
+   ========================================================================== */
+function initMusic() {
+  const audio = document.getElementById("bgm");
+  const toggle = document.getElementById("music-toggle");
+  if (!audio || !toggle) return;
+
+  audio.volume = 0.55;
+
+  const events = ["pointerdown", "keydown", "touchstart"];
+
+  const sync = () => {
+    const playing = !audio.paused;
+    toggle.classList.toggle("is-off", !playing);
+    toggle.setAttribute("aria-pressed", String(playing));
+    toggle.setAttribute("aria-label", playing ? "Jeda musik" : "Putar musik");
+  };
+
+  const stopListening = () => {
+    events.forEach((type) => window.removeEventListener(type, unlock));
+  };
+
+  function unlock(event) {
+    if (event.target instanceof Element && event.target.closest("#music-toggle")) return;
+    stopListening();
+    audio.play().catch(() => {});
+  }
+
+  audio.addEventListener("play", () => {
+    stopListening();
+    sync();
+  });
+  audio.addEventListener("pause", sync);
+
+  // Browsers block audible autoplay until the first gesture, so try right away
+  // and fall back to the first pointer/key/touch interaction.
+  audio.play().catch(() => {
+    events.forEach((type) => window.addEventListener(type, unlock));
+  });
+
+  toggle.addEventListener("click", () => {
+    stopListening();
+    if (audio.paused) {
+      audio.play().catch(() => {});
+    } else {
+      audio.pause();
+    }
+  });
+
+  sync();
+}
+
+/* ==========================================================================
    Boot
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
@@ -969,4 +1022,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initSokoban();
   initBottle();
   initGallery();
+  initMusic();
 });

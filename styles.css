@@ -82,6 +82,40 @@ p { margin: 0 0 1em; }
   overscroll-behavior: contain;
 }
 
+/* Firefox: standard properties. Chromium/Safari keep the rounded WebKit thumb. */
+@supports not selector(::-webkit-scrollbar) {
+  #app {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(79, 125, 74, 0.55) transparent;
+  }
+}
+
+#app::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+#app::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#app::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: rgba(79, 125, 74, 0.45);
+  background-clip: padding-box;
+}
+
+#app::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 125, 74, 0.7);
+  background-clip: padding-box;
+}
+
+#app::-webkit-scrollbar-thumb:active {
+  background: rgba(47, 93, 58, 0.8);
+  background-clip: padding-box;
+}
+
 .chapter {
   max-width: 960px;
   min-height: 100svh;
@@ -510,21 +544,19 @@ form > input[type="text"] { margin-bottom: 1rem; }
   .cat--corner-c { display: none; }
 }
 
-.polaroid-grid {
-  position: relative;
-  z-index: 1;
+.birthday-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(16px, 3vw, 28px);
-  margin-top: 2.5rem;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
 }
 
-@media (min-width: 560px) {
-  .polaroid-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+.birthday-copy { min-width: 0; }
 
-@media (min-width: 960px) {
-  .polaroid-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 940px; }
+@media (min-width: 760px) {
+  .birthday-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  }
 }
 
 .polaroid {
@@ -537,10 +569,12 @@ form > input[type="text"] { margin-bottom: 1rem; }
   transition: transform 220ms ease, box-shadow 220ms ease;
 }
 
-.polaroid:nth-child(1) { transform: rotate(-4deg); }
-.polaroid:nth-child(2) { transform: rotate(2deg); }
-.polaroid:nth-child(3) { transform: rotate(-2deg); }
-.polaroid:nth-child(4) { transform: rotate(3deg); }
+.birthday-photo {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  transform: rotate(2deg);
+}
 
 .polaroid:hover {
   transform: rotate(0deg) translateY(-4px);
@@ -975,7 +1009,6 @@ form > input[type="text"] { margin-bottom: 1rem; }
 @media (max-width: 560px) {
   .chapter { padding-inline: 18px; }
 
-  .polaroid-grid,
   .gallery-grid { grid-template-columns: 1fr; }
 
   .polaroid:nth-child(n) { transform: rotate(0deg); }
@@ -985,6 +1018,61 @@ form > input[type="text"] { margin-bottom: 1rem; }
   #sokoban-board { gap: 3px; padding: 8px; }
 
   .chapter--bottle { --bw: clamp(120px, 30svh, 180px); }
+}
+
+/* ==========================================================================
+   Music
+   ========================================================================== */
+.music-toggle {
+  position: fixed;
+  left: calc(env(safe-area-inset-left, 0px) + 16px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid var(--leaf-deep);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.music-toggle:hover { transform: translateY(-2px); }
+.music-toggle:active { transform: translateY(1px); }
+.music-toggle.is-off { opacity: 0.6; }
+
+.music-toggle__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+
+.music-toggle__bars span {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--leaf-deep);
+  transform-origin: bottom;
+  animation: musicBar 0.9s ease-in-out infinite;
+}
+
+.music-toggle__bars span:nth-child(2) { animation-delay: 0.18s; }
+.music-toggle__bars span:nth-child(3) { animation-delay: 0.36s; }
+.music-toggle__bars span:nth-child(4) { animation-delay: 0.54s; }
+
+.music-toggle.is-off .music-toggle__bars span {
+  animation-play-state: paused;
+  transform: scaleY(0.35);
+}
+
+@keyframes musicBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
 }
 
 /* ==========================================================================
@@ -1008,5 +1096,10 @@ form > input[type="text"] { margin-bottom: 1rem; }
      "Kocok botolnya!" button never appears dead. */
   .pvbottle--shaking {
     animation: pvbottleShake 0.12s linear infinite !important;
+  }
+
+  /* Same for the playing indicator: it is status, not decoration. */
+  .music-toggle__bars span {
+    animation: musicBar 0.9s ease-in-out infinite !important;
   }
 }
