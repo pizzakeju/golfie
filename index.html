@@ -1,28 +1,28 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Untuk Pizzakeju — Selamat Ulang Tahun</title>
-<meta name="description" content="Ucapan ulang tahun kecil-kecilan untuk Pizzakeju: satu pukulan golf, satu botol harapan, dan banyak kucing.">
+<title>For Pizzakeju — Happy Birthday</title>
+<meta name="description" content="A little birthday message for Pizzakeju: one golf swing, one bottle of wishes, and plenty of sweet moments.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600&family=Figtree:wght@500;700&family=Young+Serif&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script src="script.js" defer></script>
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600&family=Figtree:wght@500;700&family=Young+Serif&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261201g">
+<script src="script.js?v=20261201g" defer></script>
 <body>
+<canvas id="ball-rain" aria-hidden="true"></canvas>
 <main id="app">
-  <h1 class="visually-hidden">Ulang tahun Pizzakeju</h1>
+  <h1 class="visually-hidden">Pizzakeju's birthday</h1>
 
   <!-- ============ 1. PASSWORD ============ -->
   <section class="chapter chapter--password" id="password" data-chapter="1">
     <div class="gate-card" id="gate-card">
-      <h2 tabindex="-1">Where are you rn?</h2>
+      <h2 tabindex="-1">Where are you right now?</h2>
       <form id="password-form" novalidate>
-        <label for="password-input">Jawabanmu</label>
+        <label for="password-input">Your answer</label>
         <input id="password-input" type="text" name="password" autocomplete="off" spellcheck="false">
-        <button type="submit" class="btn btn--full">Masuk</button>
+        <button type="submit" class="btn btn--full">Enter</button>
       </form>
       <p id="password-status" class="status" aria-live="polite"></p>
     </div>
@@ -33,11 +33,11 @@
     <div class="golf" id="golf">
       <div class="golf__inner">
 
-        <h2 class="visually-hidden" tabindex="-1">Pukulan golf</h2>
+        <h2 class="visually-hidden" tabindex="-1">Golf swing</h2>
 
-        <div class="stage is-idle" id="stage" role="button" tabindex="0" aria-label="Ayunkan bola golf">
+        <div class="stage is-idle" id="stage" role="button" tabindex="0" aria-label="Take a golf swing">
           <svg id="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet" role="img"
-               aria-label="Animasi golfer mengayun tongkat. Bola terbang dan masuk ke lubang.">
+               aria-label="Animation of a golfer swinging a club. The ball flies and drops into the hole.">
             <defs>
               <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0"    stop-color="#10294a"/>
@@ -158,7 +158,7 @@
         </div>
 
         <div class="controls">
-          <button class="btn btn--primary" id="continueBtn" type="button" hidden>Lanjut</button>
+          <button class="btn btn--primary" id="continueBtn" type="button" hidden>Continue</button>
         </div>
 
         <p class="sr-only" id="live" aria-live="polite"></p>
@@ -168,65 +168,21 @@
 
   <!-- ============ 3. BIRTHDAY ============ -->
   <section class="chapter chapter--birthday" id="birthday" data-chapter="3" hidden>
-    <svg class="cat cat--corner-a" viewBox="0 0 64 64" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14 26 L10 8 L26 18"/><path d="M50 26 L54 8 L38 18"/>
-        <path d="M12 34 q0 -16 20 -16 t20 16 q0 14 -20 14 t-20 -14Z"/>
-        <path d="M24 32 h.01M40 32 h.01"/><path d="M32 37 v3M28 43 q4 4 8 0"/>
-        <path d="M12 36 L2 33M12 41 L3 43M52 36 L62 33M52 41 L61 43"/>
-      </g>
-    </svg>
-    <svg class="cat cat--corner-b" viewBox="0 0 64 64" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M16 24 L12 8 L28 16"/><path d="M48 24 L52 8 L36 16"/>
-        <path d="M14 32 q0 -15 18 -15 t18 15 q0 13 -18 13 t-18 -13Z"/>
-        <path d="M24 30 h.01M40 30 h.01"/><path d="M32 34 v3M28 40 q4 4 8 0"/>
-        <path d="M14 34 L4 31M14 39 L5 41M50 34 L60 31M50 39 L59 41"/>
-      </g>
-    </svg>
-    <svg class="cat cat--corner-c" viewBox="0 0 64 64" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14 25 L10 7 L27 17"/><path d="M50 25 L54 7 L37 17"/>
-        <path d="M12 33 q0 -16 20 -16 t20 16 q0 14 -20 14 t-20 -14Z"/>
-        <path d="M23 31 h.01M41 31 h.01"/><path d="M32 36 v3M27 42 q5 5 10 0"/>
-        <path d="M12 35 L2 32M12 40 L3 42M52 35 L62 32M52 40 L61 42"/>
-      </g>
-    </svg>
-
     <div class="birthday-inner">
-      <div class="birthday-layout">
-        <div class="birthday-copy">
-          <p class="eyebrow">HAPPY BIRTHDAY</p>
-          <div class="heading-row">
-            <h2 tabindex="-1">Pizzakeju!</h2>
-            <svg class="cat cat--sitting" viewBox="0 0 64 76" aria-hidden="true">
-              <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 26 L14 8 L28 18"/>
-                <path d="M46 26 L50 8 L36 18"/>
-                <path d="M14 32 q0 -14 18 -14 t18 14 q0 12 -18 12 t-18 -12Z"/>
-                <path d="M24 30 h.01M40 30 h.01"/>
-                <path d="M32 35 v3M28 40 q4 4 8 0"/>
-                <path d="M14 34 L4 31M14 39 L5 41M50 34 L60 31M50 39 L59 41"/>
-                <path d="M22 50 q10 8 20 0"/>
-                <path d="M26 52 v18M38 52 v18"/>
-                <path d="M26 70 q-8 2 -10 -4M38 70 q8 2 10 -4"/>
-              </g>
-            </svg>
-          </div>
-          <p class="lede">Satu tahun lagi, satu bab baru. Semoga harimu sehangat pelukan kucing.</p>
-        </div>
-
-        <figure class="polaroid birthday-photo">
-          <div class="photo-frame">
-            <span class="photo-hint">Taruh foto di sini</span>
-            <!-- Ganti span di atas dengan: <img src="images/foto-1.jpg" alt="Momen ulang tahun"> -->
-          </div>
-          <figcaption>Kucingnya lebih excited dari kita semua</figcaption>
+      <div class="birthday-row">
+        <figure class="bday-photo">
+          <img src="images/foto.png" alt="Pizzakeju's photo" width="3219" height="3219">
         </figure>
+        <h2 class="hb" tabindex="-1" aria-label="Happiest 17th birthday, Pizzakeju!!">
+          <span class="hb-a" aria-hidden="true">Happiest</span>
+          <span class="hb-b" aria-hidden="true">17th</span>
+          <span class="hb-c" aria-hidden="true">BIRTHDAY,</span>
+          <span class="hb-d" aria-hidden="true">PIZZAKEJU!!</span>
+        </h2>
       </div>
 
       <div class="chapter-actions">
-        <button type="button" class="btn" id="birthday-next">Lanjut</button>
+        <button type="button" class="btn" id="birthday-next">Continue</button>
       </div>
     </div>
   </section>
@@ -237,9 +193,9 @@
 
     <article class="card" id="quiz-card">
       <form id="quiz-form" novalidate>
-        <label for="quiz-input">Jawabanmu</label>
+        <label for="quiz-input">Your answer</label>
         <input id="quiz-input" type="text" name="quiz" autocomplete="off" spellcheck="false">
-        <button type="submit" class="btn btn--full">Jawab</button>
+        <button type="submit" class="btn btn--full">Answer</button>
       </form>
       <p id="quiz-status" class="status" aria-live="polite"></p>
     </article>
@@ -247,30 +203,30 @@
 
   <!-- ============ 5. SOKOBAN ============ -->
   <section class="chapter" id="sokoban" data-chapter="5" hidden>
-    <h2 tabindex="-1">Dorong kotaknya ke lingkaran</h2>
-    <p class="lede">Gerak pakai tombol panah atau WASD. Kucing kecilnya yang jalan.</p>
+    <h2 tabindex="-1">Push the boxes onto the circles</h2>
+    <p class="lede">Move with the arrow keys or WASD. The little cat does the walking.</p>
 
-    <div id="sokoban-board" role="grid" aria-label="Puzzle sokoban"></div>
+    <div id="sokoban-board" role="grid" aria-label="Sokoban puzzle"></div>
 
-    <div class="dpad" role="group" aria-label="Kontrol gerak">
-      <button type="button" class="dpad__btn dpad__btn--up" data-dir="-1,0" aria-label="Naik">↑</button>
-      <button type="button" class="dpad__btn dpad__btn--left" data-dir="0,-1" aria-label="Kiri">←</button>
-      <button type="button" class="dpad__btn dpad__btn--down" data-dir="1,0" aria-label="Turun">↓</button>
-      <button type="button" class="dpad__btn dpad__btn--right" data-dir="0,1" aria-label="Kanan">→</button>
+    <div class="dpad" role="group" aria-label="Movement controls">
+      <button type="button" class="dpad__btn dpad__btn--up" data-dir="-1,0" aria-label="Up">↑</button>
+      <button type="button" class="dpad__btn dpad__btn--left" data-dir="0,-1" aria-label="Left">←</button>
+      <button type="button" class="dpad__btn dpad__btn--down" data-dir="1,0" aria-label="Down">↓</button>
+      <button type="button" class="dpad__btn dpad__btn--right" data-dir="0,1" aria-label="Right">→</button>
     </div>
 
     <p id="sokoban-status" class="status" aria-live="polite"></p>
 
     <div class="chapter-actions chapter-actions--tight">
       <button type="button" class="btn btn--ghost" id="sokoban-reset">Reset</button>
-      <button type="button" class="btn" id="sokoban-next" hidden>Lanjut</button>
+      <button type="button" class="btn" id="sokoban-next" hidden>Continue</button>
     </div>
   </section>
 
   <!-- ============ 6. BOTTLE ============ -->
   <section class="chapter chapter--bottle" id="bottle" data-chapter="6" hidden>
-    <h2 tabindex="-1">Botol harapan</h2>
-    <p class="lede">Kocok botolnya, atau ketuk satu per satu. Setiap harapan punya ceritanya sendiri.</p>
+    <h2 tabindex="-1">Bottle of Wishes</h2>
+    <p class="lede">Shake the bottle, or tap one by one. Every wish has its own story.</p>
 
     <div class="bottle-stage">
       <div class="pv-stage">
@@ -281,85 +237,85 @@
         </div>
       </div>
 
-      <button type="button" class="btn" id="shake-btn">Kocok botolnya!</button>
-      <p id="bottle-count" class="counter" aria-live="polite">0 / 10 harapan terbuka</p>
+      <button type="button" class="btn" id="shake-btn">Shake the bottle!</button>
+      <p id="bottle-count" class="counter" aria-live="polite">0 / 10 wishes opened</p>
     </div>
 
     <div class="chapter-actions">
-      <button type="button" class="btn" id="bottle-next" hidden>Lanjut</button>
+      <button type="button" class="btn" id="bottle-next" hidden>Continue</button>
     </div>
 
     <div class="wish-overlay" id="wish-overlay" role="dialog" aria-modal="true" aria-labelledby="wish-title">
       <div class="wish-modal">
-        <button type="button" class="wish-modal__close" id="wish-close" aria-label="Tutup">&times;</button>
+        <button type="button" class="wish-modal__close" id="wish-close" aria-label="Close">&times;</button>
         <div class="wish-modal__icon" id="wish-icon" aria-hidden="true"></div>
         <h3 id="wish-title"></h3>
         <p id="wish-text"></p>
-        <button type="button" class="btn" id="wish-again">Kocok lagi!</button>
+        <button type="button" class="btn" id="wish-again">Shake again!</button>
       </div>
     </div>
   </section>
 
   <!-- ============ 6. GALLERY ============ -->
   <section class="chapter chapter--gallery" id="gallery" data-chapter="7" hidden>
-    <h2 tabindex="-1">Galeri kecil kita</h2>
-    <p class="lede">Beberapa bingkai kosong untuk kenangan yang akan datang.</p>
+    <h2 tabindex="-1">Our little gallery</h2>
+    <p class="lede">A few empty frames for the memories to come.</p>
 
     <div class="gallery-grid">
       <figure class="gallery-item">
         <div class="photo-frame photo-frame--square">
-          <span class="photo-hint">Taruh foto di sini</span>
+          <span class="photo-hint">Put a photo here</span>
           <!-- Ganti dengan <img src="images/galeri-1.jpg" alt="Momen ulang tahun paling hijau"> -->
         </div>
-        <figcaption>Momen ulang tahun paling hijau</figcaption>
+        <figcaption>The greenest birthday moment</figcaption>
       </figure>
       <figure class="gallery-item">
         <div class="photo-frame photo-frame--square">
-          <span class="photo-hint">Taruh foto di sini</span>
+          <span class="photo-hint">Put a photo here</span>
           <!-- Ganti dengan <img src="images/galeri-2.jpg" alt="Tawa yang bikin pipi sakit"> -->
         </div>
-        <figcaption>Tawa yang bikin pipi sakit</figcaption>
+        <figcaption>Laughter that makes your cheeks hurt</figcaption>
       </figure>
       <figure class="gallery-item">
         <div class="photo-frame photo-frame--square">
-          <span class="photo-hint">Taruh foto di sini</span>
+          <span class="photo-hint">Put a photo here</span>
           <!-- Ganti dengan <img src="images/galeri-3.jpg" alt="Potret wajib sebelum kue habis"> -->
         </div>
-        <figcaption>Potret wajib sebelum kue habis</figcaption>
+        <figcaption>A must-have portrait before the cake is gone</figcaption>
       </figure>
       <figure class="gallery-item">
         <div class="photo-frame photo-frame--square">
-          <span class="photo-hint">Taruh foto di sini</span>
-          <!-- Ganti dengan <img src="images/galeri-4.jpg" alt="Kucing mengawasi kue"> -->
+          <span class="photo-hint">Put a photo here</span>
+          <!-- Ganti dengan <img src="images/galeri-4.jpg" alt="Kue ulang tahun favorit"> -->
         </div>
-        <figcaption>Kucing mengawasi kue</figcaption>
+        <figcaption>Favorite birthday cake</figcaption>
       </figure>
       <figure class="gallery-item">
         <div class="photo-frame photo-frame--square">
-          <span class="photo-hint">Taruh foto di sini</span>
+          <span class="photo-hint">Put a photo here</span>
           <!-- Ganti dengan <img src="images/galeri-5.jpg" alt="Squad paling berisik"> -->
         </div>
-        <figcaption>Squad paling berisik</figcaption>
+        <figcaption>The noisiest squad</figcaption>
       </figure>
       <figure class="gallery-item">
         <div class="photo-frame photo-frame--square">
-          <span class="photo-hint">Taruh foto di sini</span>
+          <span class="photo-hint">Put a photo here</span>
           <!-- Ganti dengan <img src="images/galeri-6.jpg" alt="Sampai jumpa di ulang tahun berikutnya"> -->
         </div>
-        <figcaption>Sampai jumpa di ulang tahun berikutnya</figcaption>
+        <figcaption>See you next birthday</figcaption>
       </figure>
     </div>
 
     <div class="closing">
-      <p class="closing__text">Selamat ulang tahun, Pizzakeju. Semoga tahun ini penuh tawa, petualangan, dan kucing-kucing lucu.</p>
-      <button type="button" class="btn btn--ghost" id="restart-btn">Ulangi dari awal</button>
+      <p class="closing__text">Happy birthday, Pizzakeju. May this year be full of laughter, adventure, and sweet moments.</p>
+      <button type="button" class="btn btn--ghost" id="restart-btn">Start over</button>
     </div>
   </section>
 
 </main>
 
 <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
-<button type="button" class="music-toggle" id="music-toggle" aria-label="Putar musik" aria-pressed="false">
+<button type="button" class="music-toggle" id="music-toggle" aria-label="Play music" aria-pressed="false">
   <span class="music-toggle__bars" aria-hidden="true">
     <span></span><span></span><span></span><span></span>
   </span>

@@ -85,9 +85,9 @@ function initPassword() {
     event.preventDefault();
     const answer = input.value.trim().toLowerCase();
 
-    if (answer === "junggle") {
+    if (answer === "jungle") {
       status.classList.remove("is-error");
-      status.textContent = "Pintu terbuka. Selamat datang, Pizzakeju.";
+      status.textContent = "The door is open. Welcome, Pizzakeju.";
       input.disabled = true;
       form.querySelector("button").disabled = true;
       burstConfetti();
@@ -96,7 +96,7 @@ function initPassword() {
     }
 
     status.classList.add("is-error");
-    status.textContent = "Hmm, bukan di situ. Coba lagi.";
+    status.textContent = "Hmm, that's not it. Try again.";
     shake(card);
     input.select();
   });
@@ -318,7 +318,7 @@ function initGolf() {
   function holed() {
     state = "done";
     el.flag.classList.add("cheer");
-    el.live.textContent = "Bola masuk lubang.";
+    el.live.textContent = "The ball is in the hole.";
     el.trail.style.opacity = 0.3;
     confettiBurst();
     el.continueBtn.hidden = false;
@@ -445,7 +445,11 @@ function initGolf() {
     applyCamera(BALL0.x);
   }
 
-  new ResizeObserver(fitScene).observe(el.stage);
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(fitScene).observe(el.stage);
+  } else {
+    window.addEventListener("resize", fitScene);
+  }
 
   reset();
 }
@@ -474,7 +478,7 @@ function initQuiz() {
 
     if (answer === "titleist v1") {
       status.classList.remove("is-error");
-      status.textContent = "Tepat! Sekarang bantu kucingnya mendorong kotak.";
+      status.textContent = "Correct! Now help the cat push the boxes.";
       input.disabled = true;
       form.querySelector("button").disabled = true;
       unlockChapter("sokoban");
@@ -482,7 +486,7 @@ function initQuiz() {
     }
 
     status.classList.add("is-error");
-    status.textContent = "Bukan itu. Coba ingat-ingat lagi.";
+    status.textContent = "Not quite. Think again.";
     shake(card);
     input.select();
   });
@@ -732,53 +736,53 @@ const WISH_TONES = ["#2f5d3a", "#f2c14e"];
 const WISHES = [
   {
     icon: "health",
-    title: "Sehat Selalu",
-    text: "Semoga tahun ini penuh energi: kuat bangun pagi, tidak ketinggalan makan favorit, dan selalu cukup tenaga untuk bermain.",
+    title: "Stay Healthy",
+    text: "May this year be full of energy: strong enough to wake up early, never miss your favorite meal, and always have enough strength to play.",
   },
   {
     icon: "smile",
-    title: "Bahagia Terus",
-    text: "Semoga hari-harimu semanis kue ulang tahun dan sehangat pelukan kucing.",
+    title: "Always Happy",
+    text: "May your days be as sweet as birthday cake and as warm as the morning sun.",
   },
   {
     icon: "cap",
-    title: "Cita-Cita Tercapai",
-    text: "Semoga semua rencana yang tertunda tahun lalu akhirnya terwujud tahun ini.",
+    title: "Dreams Come True",
+    text: "May every plan postponed last year finally come true this year.",
   },
   {
     icon: "friends",
-    title: "Kita Selalu",
-    text: "Semoga selalu dikelilingi orang-orang yang sayang, plus minimal satu kucing yang manja.",
+    title: "Always Together",
+    text: "Yuki loves you more and more",
   },
   {
     icon: "moon",
-    title: "Malam yang Tenang",
-    text: "Semoga tidurmu nyenyak, mimpimu indah, dan besok selalu terasa lebih ringan.",
+    title: "Quiet Night",
+    text: "May your sleep be sound, your dreams beautiful, and tomorrow always feel a little lighter.",
   },
   {
     icon: "camera",
-    title: "Kenangan Manis",
-    text: "Semoga tahun ini penuh momen kecil yang bikin bahagia, seperti pukulan golf yang tepat sasaran.",
+    title: "Sweet Memories",
+    text: "May this year be full of little moments that make you happy, like a golf shot that lands right on target.",
   },
   {
     icon: "crown",
-    title: "Percaya Diri",
-    text: "Semoga kamu berani mencoba hal baru, termasuk hal-hal yang tadinya bikin ragu.",
+    title: "Confident",
+    text: "May you dare to try new things, including the ones that used to make you hesitate.",
   },
   {
     icon: "compass",
-    title: "Petualangan Baru",
-    text: "Semoga rezekinya mengalir deras, lebih deras dari bola golf yang masuk lubang.",
+    title: "New Adventure",
+    text: "May your blessings flow freely, faster than a golf ball dropping into the hole.",
   },
   {
     icon: "clover",
-    title: "Hari Beruntung",
-    text: "Semoga kamu selalu punya alasan untuk tersenyum, bahkan di hari yang biasa saja.",
+    title: "Lucky Day",
+    text: "May you always have a reason to smile, even on an ordinary day.",
   },
   {
     icon: "wish",
-    title: "Semua Harapan",
-    text: "Semoga tahun ini jadi bab terbaik: penuh tawa, petualangan, dan kucing-kucing lucu.",
+    title: "All Wishes",
+    text: "You can travel around Indonesia just to play golf",
   },
 ];
 
@@ -825,7 +829,7 @@ function initBottle() {
     el.className = "pvbottle__item";
     el.style.setProperty("--c", wish.color);
     el.innerHTML = wishIcon(wish.icon, wish.tone);
-    el.setAttribute("aria-label", "Buka harapan: " + wish.title);
+    el.setAttribute("aria-label", "Open wish: " + wish.title);
     el.addEventListener("click", () => openWish(index));
     body.append(el);
     return el;
@@ -844,7 +848,7 @@ function initBottle() {
   }
 
   function updateCount() {
-    counter.textContent = `${read.size} / ${WISHES.length} harapan terbuka`;
+    counter.textContent = `${read.size} / ${WISHES.length} wishes opened`;
   }
 
   function syncDone() {
@@ -865,7 +869,7 @@ function initBottle() {
 
     lastFocus = document.activeElement;
     overlay.classList.add("open");
-    again.textContent = allRead() ? "Lanjut" : "Kocok lagi!";
+    again.textContent = allRead() ? "Continue" : "Shake again!";
     close.focus();
     updateCount();
     syncDone();
@@ -974,7 +978,7 @@ function initMusic() {
     const playing = !audio.paused;
     toggle.classList.toggle("is-off", !playing);
     toggle.setAttribute("aria-pressed", String(playing));
-    toggle.setAttribute("aria-label", playing ? "Jeda musik" : "Putar musik");
+    toggle.setAttribute("aria-label", playing ? "Pause music" : "Play music");
   };
 
   const stopListening = () => {
@@ -1012,9 +1016,225 @@ function initMusic() {
 }
 
 /* ==========================================================================
+   Ambient golf-ball rain
+   ========================================================================== */
+function initBallRain() {
+  const canvas = document.getElementById("ball-rain");
+  if (!canvas) return;
+
+  // Keep the decorative layer visible even if an older cached stylesheet
+  // still hides #ball-rain (e.g. under reduced-motion).
+  canvas.style.cssText =
+    "position:fixed;top:0;right:0;bottom:0;left:0;z-index:1;" +
+    "width:100%;height:100%;pointer-events:none;display:block";
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const TAU = Math.PI * 2;
+  const pointer = { x: 0, y: 0, active: false };
+  let balls = [];
+  let width = 0;
+  let height = 0;
+  let raf = 0;
+  let last = 0;
+
+  const random = (min, max) => min + Math.random() * (max - min);
+
+  function makeBall(spawnAnywhere) {
+    const radius = random(9, 19);
+    const dimples = Array.from({ length: 8 }, (_, index) => {
+      const distance = 0.62 * Math.sqrt((index + 0.5) / 8);
+      const angle = index * 2.399963 + random(-0.18, 0.18);
+      return {
+        x: Math.cos(angle) * distance,
+        y: Math.sin(angle) * distance,
+        r: random(0.05, 0.09),
+      };
+    });
+
+    return {
+      x: random(0, width),
+      y: spawnAnywhere ? random(-height * 0.3, height) : -height * 0.2 - radius * 2,
+      r: radius,
+      vx: 0,
+      vy: 0,
+      fall: random(26, 40) + (radius - 9) * 2.2,
+      sway: random(3, 11),
+      swayPhase: random(0, TAU),
+      swaySpeed: random(0.35, 0.9),
+      rot: random(0, TAU),
+      spin: random(-0.28, 0.28),
+      scale: 1,
+      targetScale: 1,
+      dimples,
+    };
+  }
+
+  function resize() {
+    const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+    width = window.innerWidth || document.documentElement.clientWidth || 1;
+    height = window.innerHeight || document.documentElement.clientHeight || 1;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.max(12, Math.min(36, Math.round((width * height) / 36000)));
+    balls = Array.from({ length: count }, () => makeBall(true));
+    last = 0;
+  }
+
+  /** Pushes every ball near the press away from it. */
+  function burst(x, y) {
+    const reach = 210;
+
+    for (const ball of balls) {
+      let dx = ball.x - x;
+      let dy = ball.y - y;
+      let distance = Math.hypot(dx, dy);
+      if (distance > reach) continue;
+
+      if (distance < 0.5) {
+        const angle = Math.random() * TAU;
+        dx = Math.cos(angle);
+        dy = Math.sin(angle);
+        distance = 1;
+      }
+
+      const force = (1 - distance / reach) * 280;
+      ball.vx += (dx / distance) * force;
+      ball.vy += (dy / distance) * force;
+      ball.scale = Math.min(ball.scale, 1 - (1 - distance / reach) * 0.35);
+    }
+  }
+
+  function update(dt) {
+    for (const ball of balls) {
+      ball.swayPhase += ball.swaySpeed * dt;
+      ball.targetScale = 1;
+
+      if (pointer.active) {
+        const dx = ball.x - pointer.x;
+        const dy = ball.y - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        const reach = 150 + ball.r;
+
+        if (distance < reach && distance > 0.01) {
+          const force = 1 - distance / reach;
+          ball.vx += (dx / distance) * force * 700 * dt;
+          ball.vy += (dy / distance) * force * 240 * dt;
+          ball.targetScale = 1 - force * 0.6;
+        }
+      }
+
+      ball.vx *= Math.max(0, 1 - 2.6 * dt);
+      ball.vy *= Math.max(0, 1 - 2.1 * dt);
+      ball.scale += (ball.targetScale - ball.scale) * Math.min(1, 9 * dt);
+      ball.x += (ball.vx + Math.sin(ball.swayPhase) * ball.sway) * dt;
+      ball.y += (ball.fall + ball.vy) * dt;
+      ball.rot += ball.spin * dt;
+
+      const margin = ball.r * 2;
+      if (ball.y - margin > height || ball.x < -margin * 2 || ball.x > width + margin * 2) {
+        const fresh = makeBall(false);
+        fresh.y = -fresh.r * 2 - Math.random() * height * 0.3;
+        Object.assign(ball, fresh);
+      }
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (const ball of balls) {
+      ctx.save();
+      ctx.translate(ball.x, ball.y);
+      ctx.rotate(ball.rot);
+      ctx.scale(ball.scale, ball.scale);
+
+      ctx.beginPath();
+      ctx.arc(0, 0, ball.r, 0, TAU);
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "rgba(31, 64, 36, 0.35)";
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 4;
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "#4f7d4a";
+      ctx.stroke();
+
+      ctx.fillStyle = "#b3c7a6";
+      for (const dimple of ball.dimples) {
+        ctx.beginPath();
+        ctx.arc(dimple.x * ball.r, dimple.y * ball.r, dimple.r * ball.r, 0, TAU);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function frame(now) {
+    if (last === 0) last = now;
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+
+    update(dt);
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener("pointermove", (event) => {
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    pointer.active = true;
+  }, { passive: true });
+
+  window.addEventListener("pointerdown", (event) => {
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    pointer.active = true;
+    burst(event.clientX, event.clientY);
+  }, { passive: true });
+
+  window.addEventListener("pointerup", (event) => {
+    if (event.pointerType !== "mouse") pointer.active = false;
+  }, { passive: true });
+
+  window.addEventListener("blur", () => { pointer.active = false; });
+  document.documentElement.addEventListener("pointerleave", () => { pointer.active = false; });
+
+  let resizeFrame = 0;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(resize);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      return;
+    }
+    if (raf === 0) {
+      last = 0;
+      raf = requestAnimationFrame(frame);
+    }
+  });
+
+  resize();
+  raf = requestAnimationFrame(frame);
+}
+
+/* ==========================================================================
    Boot
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
+  initBallRain();
   initPassword();
   initGolf();
   initBirthday();
