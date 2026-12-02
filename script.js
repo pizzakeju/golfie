@@ -921,7 +921,7 @@ const WISHES = [
   {
     icon: "friends",
     title: "Always Together",
-    text: "Yuki loves you more and more",
+    text: "May you always be surrounded by love, stay close to Allah, and grow into someone who makes your parents proud and happy. ❤️",
   },
   {
     icon: "moon",
