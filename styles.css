@@ -1350,6 +1350,16 @@ form > input[type="text"] { margin-bottom: 1rem; }
 
   .bday-photo { left: 0; }
 
+  .bday-cat-msg {
+    right: 0;
+    max-width: min(60vw, 200px);
+    padding: 0.35em 0.65em;
+    font-size: clamp(14px, 2.2vh, 17px);
+    line-height: 1.15;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
   .card { padding: 16px 12px; }
 
   #sokoban-board { gap: 3px; padding: 8px; }
