@@ -897,7 +897,7 @@ const WISHES = [
   {
     icon: "health",
     title: "Stay Healthy",
-    text: "May this year be full of energy: strong enough to wake up early, never miss your favorite meal, and always have enough strength to play.",
+    text: "May your birthday year be full of energy: strong enough to wake up early, never miss your favorite meal, and always have enough strength to play.",
   },
   {
     icon: "smile",
@@ -922,7 +922,7 @@ const WISHES = [
   {
     icon: "camera",
     title: "Sweet Memories",
-    text: "May this year be full of little moments that make you happy, like a golf shot that lands right on target.",
+    text: "May your birthday year be full of little moments that make you happy, like a golf shot that lands right on target.",
   },
   {
     icon: "crown",
