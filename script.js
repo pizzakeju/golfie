@@ -87,7 +87,7 @@ function initPassword() {
 
     if (answer === "jungle") {
       status.classList.remove("is-error");
-      status.textContent = "The door is open. Welcome, Pizzakeju.";
+      status.textContent = "The door is open. Welcome, Kenny.";
       input.disabled = true;
       form.querySelector("button").disabled = true;
       burstConfetti();

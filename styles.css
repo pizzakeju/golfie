@@ -478,9 +478,22 @@ form > input[type="text"] { margin-bottom: 1rem; }
   100% { transform: translate(var(--dx, 0), -11cqw) scale(2.6); opacity: 0; }
 }
 
+.cake-title {
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--leaf-deep);
+}
+
+@media (min-width: 561px) {
+  .cake-title { white-space: nowrap; }
+}
+
 .cake-caption {
   max-width: 24ch;
-  margin: 1.6rem 0 0;
+  margin: 0.5rem 0 0;
   font-family: var(--font-display);
   font-size: clamp(1.05rem, 3.6vw, 1.4rem);
   line-height: 1.4;
@@ -1365,6 +1378,28 @@ form > input[type="text"] { margin-bottom: 1rem; }
   #sokoban-board { gap: 3px; padding: 8px; }
 
   .chapter--bottle { --bw: clamp(120px, 30svh, 180px); }
+}
+
+/* ==========================================================================
+   Signature
+   ========================================================================== */
+.melbiuu {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 4px);
+  z-index: 30;
+  margin: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--leaf-deep);
+  opacity: 0.8;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* ==========================================================================
