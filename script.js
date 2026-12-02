@@ -1,7 +1,7 @@
 /* ==========================================================================
    Birthday Golf Site — linear chapter flow, no persistence
    ========================================================================== */
-const CHAPTER_ORDER = ["password", "cake", "swing", "birthday", "quiz", "sokoban", "bottle", "gallery"];
+const CHAPTER_ORDER = ["password", "cake", "swing", "birthday", "bocil", "quiz", "sokoban", "bottle", "gallery"];
 
 const CAT_FACE =
   '<svg viewBox="0 0 40 40" aria-hidden="true">' +
@@ -619,12 +619,21 @@ function initBirthdayCat() {
 function initBirthday() {
   initBirthdayCat();
   document.getElementById("birthday-next").addEventListener("click", () => {
+    unlockChapter("bocil");
+  });
+}
+
+/* ==========================================================================
+   5. Bocil
+   ========================================================================== */
+function initBocil() {
+  document.getElementById("bocil-next").addEventListener("click", () => {
     unlockChapter("quiz");
   });
 }
 
 /* ==========================================================================
-   5. Quiz
+   6. Quiz
    ========================================================================== */
 function initQuiz() {
   const card = document.getElementById("quiz-card");
@@ -653,7 +662,7 @@ function initQuiz() {
 }
 
 /* ==========================================================================
-   6. Sokoban — papan acak dengan obstacle, selalu bisa diselesaikan
+   7. Sokoban — papan acak dengan obstacle, selalu bisa diselesaikan
    ========================================================================== */
 const GRID_SIZE = 7;
 const INNER_MAX = GRID_SIZE - 2;
@@ -875,7 +884,7 @@ function initSokoban() {
 }
 
 /* ==========================================================================
-   7. Bottle — mekanik botol dari mini-bottle-shake-pvstore
+   8. Bottle — mekanik botol dari mini-bottle-shake-pvstore
    ========================================================================== */
 const WISH_ICONS = {
   health: '<path d="M16 28C5 20 3 12 8 8c4-3 7 0 8 3 1-3 4-6 8-3 5 4 3 12-8 20z" fill="#ff5d7a"/><path d="M16 12v8M12 16h8" fill="none" stroke-width="2.6"/>',
@@ -1114,7 +1123,7 @@ function initBottle() {
 }
 
 /* ==========================================================================
-   8. Gallery
+   9. Gallery
    ========================================================================== */
 function initGallery() {
   document.getElementById("restart-btn").addEventListener("click", () => {
@@ -1399,6 +1408,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCake();
   initGolf();
   initBirthday();
+  initBocil();
   initQuiz();
   initSokoban();
   initBottle();
