@@ -1061,6 +1061,12 @@ form > input[type="text"] { margin-bottom: 1rem; }
   box-shadow: var(--shadow);
 }
 
+.chapter--minigame {
+  --mg-box-bg: var(--surface);
+  --mg-box-border: var(--line);
+  --mg-box-shadow: var(--shadow);
+}
+
 .card[hidden] { display: none; }
 
 #sokoban-status {
@@ -1069,6 +1075,27 @@ form > input[type="text"] { margin-bottom: 1rem; }
 }
 
 #sokoban .chapter-actions { justify-content: center; }
+
+.chapter--minigame .game-box {
+  padding: clamp(20px, 4vw, 32px);
+  background: var(--mg-box-bg);
+  border: 1px solid var(--mg-box-border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  box-shadow: var(--mg-box-shadow);
+}
+
+.chapter--minigame .game-box h2 {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.chapter--minigame .game-box .lede {
+  color: var(--muted);
+  text-shadow: none;
+}
+
+.chapter--minigame .game-box .lede:last-child { margin-bottom: 0; }
 
 #sokoban-board {
   display: grid;
@@ -1183,6 +1210,7 @@ form > input[type="text"] { margin-bottom: 1rem; }
   color: var(--on-grass-soft);
   text-shadow: 0 1px 8px rgba(8, 28, 16, 0.5);
 }
+
 .chapter--bottle .chapter-actions { justify-content: center; }
 
 .bottle-stage {
